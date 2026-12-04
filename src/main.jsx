@@ -5,222 +5,25 @@ import {
   BrowserRouter,
   Link,
   NavLink,
-  Navigate,
   Route,
   Routes,
   useLocation
 } from 'react-router-dom';
 import './styles.css';
-
-import vidhinaad from './assets/vidhinaad.png';
-import crimenet from './assets/crimenet-ai.png';
-import trakTwin from './assets/trak-twin.png';
-import artPortfolio from './assets/art-portfolio.png';
-import aboutCharacter from './assets/about-character.png';
-import artEye from './assets/art-portfolio/eye.jpeg';
-import artDemon from './assets/art-portfolio/demon-slayer.jpeg';
-import artPainting from './assets/art-portfolio/painting.jpeg';
-import artDragon from './assets/art-portfolio/dragon.jpeg';
-import artEiffel from './assets/art-portfolio/eiffel-tower.jpeg';
-import artHanuman from './assets/art-portfolio/hanuman.jpeg';
-import artLuffy from './assets/art-portfolio/luffy.jpeg';
-import artOldMan from './assets/art-portfolio/old-man.jpeg';
-import artVirat from './assets/art-portfolio/virat.jpeg';
-import artWalter from './assets/art-portfolio/walter-white.jpeg';
-import artCharacter from './assets/art-portfolio/artist-character.png';
-
-import vidhinaadHomeDesktopShot from './assets/case-study-screenshots/vidhinaad-home-desktop.png';
-import vidhinaadHomeFullpageShot from './assets/case-study-screenshots/vidhinaad-home-fullpage.png';
-import vidhinaadServicesShot from './assets/case-study-screenshots/vidhinaad-services.png';
-import vidhinaadPartnersShot from './assets/case-study-screenshots/vidhinaad-partners.png';
-import vidhinaadContactShot from './assets/case-study-screenshots/vidhinaad-contact.png';
-import vidhinaadMobileShot from './assets/case-study-screenshots/vidhinaad-mobile.jpeg';
-import crimenetCommandCenterShot from './assets/case-study-screenshots/crimenet-command-center.png';
-import crimenetNetworkAnalysisShot from './assets/case-study-screenshots/crimenet-network-analysis.png';
-import crimenetMapTimelineShot from './assets/case-study-screenshots/crimenet-map-timeline.png';
-import crimenetLeadValidationShot from './assets/case-study-screenshots/crimenet-lead-validation.png';
-import crimenetInvestigationReplayShot from './assets/case-study-screenshots/crimenet-investigation-replay.png';
-import trakTwinHomepageShot from './assets/case-study-screenshots/trak-twin-homepage.png';
-import trakTwinOnboardingShot from './assets/case-study-screenshots/trak-twin-onboarding.png';
-import trakTwinMatchResultsShot from './assets/case-study-screenshots/trak-twin-match-results.png';
-import trakTwinMatchProfileShot from './assets/case-study-screenshots/trak-twin-match-profile.png';
-import trakTwinSafetyShot from './assets/case-study-screenshots/trak-twin-safety.png';
-import artPortfolioHeroShot from './assets/case-study-screenshots/art-portfolio-hero.png';
-import artPortfolioCollectionShot from './assets/case-study-screenshots/art-portfolio-collection.png';
-import artPortfolioViewerShot from './assets/case-study-screenshots/art-portfolio-viewer.png';
-import artPortfolioAboutShot from './assets/case-study-screenshots/art-portfolio-about.png';
-import artPortfolioFinalShot from './assets/case-study-screenshots/art-portfolio-final.png';
-
-const resumePdf = '/resume/Lakshay-Pareek-UIUX-Resume.pdf';
-
-const projects = {
-  vidhinaad: {
-    slug: 'vidhinaad',
-    number: '01',
-    title: 'VIDHINAAD',
-    kicker: 'LEGAL PRACTICE',
-    subtitle: 'Legal practice website',
-    role: 'UI/UX Design · Frontend Development',
-    summary:
-      'A structured digital presence for a legal practice, designed to make expertise easier to understand and the path to an enquiry easier to find.',
-    image: vidhinaad,
-    live: 'https://vidhinaad.com/',
-    problem:
-      'VIDHINAAD needed a professional digital presence that communicated the firm’s identity, legal expertise and services clearly, while giving prospective clients a simple path to enquire.',
-    users:
-      'Individuals seeking legal assistance, prospective clients evaluating expertise, and visitors looking for information about the firm, its team and practice areas.',
-    responsibility:
-      'I handled both the user-facing design and frontend implementation: information architecture, navigation, hierarchy, visual system, service presentation, contact experience and responsive implementation.',
-    workflow: [
-      'Discover the firm',
-      'Understand expertise',
-      'Explore services',
-      'Build confidence',
-      'Make an enquiry'
-    ],
-    decisions: [
-      ['Restrained visual identity', 'Deep navy, muted gold and warm ivory create a professional tone without unnecessary decoration.'],
-      ['Clear information hierarchy', 'Services and firm information are split into scannable sections so visitors can understand the offering without processing everything at once.'],
-      ['Straightforward enquiry journey', 'The contact experience makes the next step obvious rather than forcing visitors to figure out how to approach the firm.'],
-      ['Responsive implementation', 'The layouts, navigation and contact experience adapt to smaller screens.']
-    ],
-    tone: 'navy'
-  },
-  crimenet: {
-    slug: 'crimenet',
-    number: '02',
-    title: 'CRIMENET AI',
-    kicker: 'INTELLIGENCE PLATFORM',
-    subtitle: 'Criminal network intelligence platform',
-    role: 'UI/UX Design',
-    summary:
-      'An investigator-facing workspace that turns fragmented case data into connected, reviewable context across relationships, locations, timelines and evidence.',
-    image: crimenet,
-    live: 'https://crimenet-ai-snowy.vercel.app/',
-    problem:
-      'Crime-related intelligence can be fragmented across case records, communications, financial transactions, vehicles, locations and other sources. The UX challenge was to help investigators make sense of this interconnected information without creating an overwhelming data dashboard.',
-    users:
-      'Authorized crime investigators and investigative analysts who need to understand connections, evidence, timelines and potential leads while retaining human review.',
-    responsibility:
-      'I was responsible for the investigator-facing UX: information architecture, command center, network exploration, geo-temporal views, lead validation, investigation replay, reports and integrity-related experiences.',
-    workflow: [
-      'Case / entity',
-      'Network + map + timeline',
-      'Pattern detection',
-      'Investigative lead',
-      'Evidence validation',
-      'Human decision'
-    ],
-    decisions: [
-      ['Unify investigation context', 'Cases, entities, network, GIS, timeline, leads and reports are arranged as one connected workspace.'],
-      ['Graph + map + timeline', 'Each view answers a different question: who is connected, where did it happen and when did it happen.'],
-      ['Explain leads, don’t just score them', 'Lead cards surface supporting evidence, contradictions, missing evidence and confidence context.'],
-      ['Keep humans in the loop', 'The interface frames AI output as investigative support for human review rather than as a final conclusion.']
-    ],
-    tone: 'blue'
-  },
-  trakTwin: {
-    slug: 'trak-twin',
-    number: '03',
-    title: 'TRAK TWIN',
-    kicker: 'TRAVEL PRODUCT',
-    subtitle: 'Travel companion platform',
-    role: 'UI/UX Design',
-    summary:
-      'A product experience that helps solo travellers move from destination discovery to compatibility, trust, shared planning and safer travel.',
-    image: trakTwin,
-    live: 'https://trak-twin.vercel.app/',
-    problem:
-      'Solo travel offers freedom but can create uncertainty around finding the right companion, building trust, coordinating plans and staying safe. Trak Twin brings these needs into one continuous journey.',
-    users:
-      'Solo travellers who want to travel independently while remaining open to finding a compatible companion. Their needs span discovery, compatibility, trust, planning, safety and reflection.',
-    responsibility:
-      'I handled the product experience and interface across onboarding, matching, profiles, messaging, shared trips, safety and post-trip feedback.',
-    workflow: [
-      'Discover',
-      'Personalise',
-      'Match',
-      'Connect',
-      'Plan together',
-      'Travel safely',
-      'Reflect'
-    ],
-    decisions: [
-      ['Explain compatibility', 'A percentage alone is vague, so the match experience exposes reasons such as shared destination, travel style and language fit.'],
-      ['Progressive onboarding', 'Profile creation is divided into three stages instead of one long form.'],
-      ['Safety as a persistent layer', 'SOS, emergency contacts and location sharing belong inside the travel experience, not only on a support page.'],
-      ['Trust before commitment', 'The journey intentionally moves from match to profile to conversation to shared planning before travel.']
-    ],
-    tone: 'cyan'
-  }
-};
+import {resumePdf, projects, projectList, projectDetails} from './project-data.js';
+import {useReveal} from './shared.jsx';
+import vidhinaad from './assets/vidhinaad.webp';
+import crimenet from './assets/crimenet-ai.webp';
+import trakTwin from './assets/trak-twin.webp';
+import aboutCharacter from './assets/about-character.webp';
+import contactCharacter from './assets/download.webp';
+import vidhinaadHomeDesktopShot from './assets/case-study-screenshots/vidhinaad-home-desktop.webp';
+import crimenetCommandCenterShot from './assets/case-study-screenshots/crimenet-command-center.webp';
+import trakTwinHomepageShot from './assets/case-study-screenshots/trak-twin-homepage.webp';
+const ProjectPage = React.lazy(() => import('./CaseStudies.jsx'));
 
 
-const artistPortfolio = {
-  slug: 'artist-portfolio',
-  number: '04',
-  title: 'ART PORTFOLIO',
-  kicker: 'CREATIVE PORTFOLIO',
-  subtitle: 'Lakshay Pareek — Artist Portfolio',
-  role: 'UI/UX Design',
-  summary: 'An interactive artist portfolio designed to present artwork in a more engaging and visually expressive way while communicating the artist’s identity and creative process.',
-  image: artPortfolio,
-  live: 'https://lakshay-art-portfolio.vercel.app/',
-  tone: 'cyan'
-};
 
-const projectList = [...Object.values(projects), artistPortfolio];
-
-function useReveal() {
-  const location = useLocation();
-
-  React.useEffect(() => {
-    const items = document.querySelectorAll('[data-reveal]');
-    if (!items.length) return;
-
-    if (!('IntersectionObserver' in window)) {
-      items.forEach(item => item.classList.add('is-visible'));
-      return;
-    }
-
-    const observer = new IntersectionObserver(
-      entries => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('is-visible');
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      // Reveal long case-study sections as soon as they enter the viewport.
-      // A high intersection threshold can never be reached by very tall sections.
-      { threshold: 0.01, rootMargin: '0px 0px -4% 0px' }
-    );
-
-    items.forEach(item => observer.observe(item));
-    return () => observer.disconnect();
-  }, [location.pathname]);
-}
-
-function CaseStudyImage({ src, alt, mode = 'standard', className = '', loading = 'lazy', showHint = true }) {
-  const scrollable = mode === 'scroll' || mode === 'portrait-scroll';
-  const portrait = mode === 'portrait-scroll';
-  const classes = ['case-study-evidence', className, scrollable ? 'is-scrollable' : '', portrait ? 'is-portrait' : ''].filter(Boolean).join(' ');
-
-  return (
-    <figure className={classes}>
-      <div
-        className="case-study-evidence-viewport"
-        tabIndex={scrollable ? 0 : undefined}
-        role={scrollable ? 'region' : undefined}
-        aria-label={scrollable ? `${alt}. Scroll inside this frame to inspect the full screenshot.` : undefined}
-      >
-        <img className="case-study-evidence-image" src={src} alt={alt} loading={loading} decoding="async" />
-      </div>
-      {scrollable && showHint && <figcaption className="case-study-evidence-hint">Scroll inside to explore the full screenshot</figcaption>}
-    </figure>
-  );
-}
 
 function useScrollProgress() {
   React.useEffect(() => {
@@ -277,11 +80,21 @@ function Layout({ children }) {
   const menuRef = React.useRef(null);
   const toggleRef = React.useRef(null);
   const wasMenuOpenRef = React.useRef(false);
+  const lastPath = React.useRef(location.pathname);
   useScrollProgress();
 
   React.useEffect(() => {
-    window.scrollTo({ top: 0, behavior: 'auto' });
+    window.scrollTo({ top: 0, behavior: 'instant' });
     setMenuOpen(false);
+    const selected = projectList.find(p => location.pathname === `/work/${p.slug}`);
+    const page = selected?.title || ({'/work':'Selected Work','/about':'About','/contact':'Contact','/':'UI/UX Designer'}[location.pathname] || 'Page not found');
+    document.title = `Lakshay Pareek — ${page}`;
+    document.querySelector('meta[name="description"]')?.setAttribute('content', selected?.summary || 'UI/UX designer with a frontend background. Explore client work, product design case studies and interactive UX experiments.');
+    if (lastPath.current !== location.pathname && !location.hash) {
+      wasMenuOpenRef.current = false;
+      window.requestAnimationFrame(() => document.getElementById('main-content')?.focus({preventScroll:true}));
+    }
+    lastPath.current = location.pathname;
   }, [location.pathname]);
 
   // Links to homepage sections are also available from inner routes.
@@ -289,7 +102,7 @@ function Layout({ children }) {
   React.useEffect(() => {
     if (!location.hash) return undefined;
     const frame = window.requestAnimationFrame(() => {
-      const targetId = decodeURIComponent(location.hash.slice(1));
+      let targetId; try { targetId = decodeURIComponent(location.hash.slice(1)); } catch { return; }
       const target = document.getElementById(targetId);
       if (!target) return;
       const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -303,7 +116,7 @@ function Layout({ children }) {
 
     if (menuOpen) {
       wasMenuOpenRef.current = true;
-      const firstLink = menuRef.current?.querySelector('.mobile-menu-link');
+      const firstLink = menuRef.current?.querySelector('button, .mobile-menu-link');
       window.requestAnimationFrame(() => firstLink?.focus());
     } else if (wasMenuOpenRef.current) {
       // Restore focus only when the user closes a menu, not on initial page load.
@@ -345,6 +158,11 @@ function Layout({ children }) {
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [menuOpen]);
 
+  React.useEffect(() => {
+    const onResize = () => { if (window.innerWidth > 900 && menuOpen) setMenuOpen(false); };
+    window.addEventListener('resize', onResize);
+    return () => window.removeEventListener('resize', onResize);
+  }, [menuOpen]);
   const navItems = [
     ['/work', 'Work'],
     ['/#playground', 'Playground'],
@@ -356,8 +174,9 @@ function Layout({ children }) {
 
   return (
     <>
+      <a className="skip-link" href="#main-content" inert={menuOpen || undefined}>Skip to main content</a>
       <div className="scroll-progress" aria-hidden="true" />
-      <header className="site-header">
+      <header className="site-header" inert={menuOpen || undefined}>
         <Link to="/" className="brand" aria-label="Lakshay Pareek home">
           <span className="brand-mark">LP</span>
           <span>Lakshay Pareek</span>
@@ -403,6 +222,10 @@ function Layout({ children }) {
         id="mobile-navigation"
         className={`mobile-menu ${menuOpen ? 'open' : ''}`}
         aria-hidden={!menuOpen}
+        role={menuOpen ? "dialog" : undefined}
+        aria-modal={menuOpen || undefined}
+        aria-label="Navigation menu"
+        inert={!menuOpen || undefined}
       >
         <div className="mobile-menu-head">
           <span>MENU</span>
@@ -446,13 +269,14 @@ function Layout({ children }) {
         className={`mobile-menu-backdrop ${menuOpen ? 'open' : ''}`}
         type="button"
         aria-label="Close navigation menu"
-        tabIndex={menuOpen ? 0 : -1}
+        tabIndex={-1}
+        aria-hidden="true"
         onClick={closeMenu}
       />
 
-      <main>{children}</main>
+      <main id="main-content" tabIndex={-1} inert={menuOpen || undefined}>{children}</main>
 
-      <footer className={`site-footer${location.pathname === '/contact' ? ' contact-site-footer' : ''}`}>
+      <footer inert={menuOpen || undefined} className={`site-footer${location.pathname === '/contact' ? ' contact-site-footer' : ''}`}>
         <div className="footer-main">
           <div className="eyebrow"><span className="dot" /> LET’S WORK TOGETHER</div>
           <h2>
@@ -506,9 +330,9 @@ const portfolioModes = [
     number: '03',
     title: 'THINK',
     short: 'How I solve problems',
-    description: 'Move into the case studies to see the problems, decisions and evidence behind the finished interfaces.',
-    action: 'READ CASE STUDIES',
-    to: '/work'
+    description: 'Discover my approach to structuring information, interaction design and implementation.',
+    action: 'MY DESIGN APPROACH',
+    to: '/about'
   }
 ];
 
@@ -564,7 +388,7 @@ function ModePanel() {
   return (
     <section className="mode-panel" aria-labelledby="mode-panel-title" data-reveal>
       <div className="mode-panel-heading">
-        <div className="mode-panel-heading-title"><span aria-hidden="true">✳</span><h2 id="mode-panel-title">PICK A MODE</h2></div>
+        <div className="mode-panel-heading-title"><span aria-hidden="true">✳</span><h2 id="mode-panel-title">EXPLORE MY APPROACH</h2></div>
         <div className="mode-panel-state"><i aria-hidden="true" /> INTERACTIVE · TRY ONE</div>
       </div>
 
@@ -582,7 +406,7 @@ function ModePanel() {
             <strong className="mode-card-title">{mode.title}</strong>
             <span className="mode-card-copy">{mode.short}</span>
             <span className="mode-illustration"><ModeIllustration mode={mode.id} /></span>
-            <span className="mode-card-bottom"><span className="mode-card-label">{mode.id === 'build' ? 'SELECTED WORK' : mode.id === 'feel' ? 'INTERACTIONS' : 'CASE STUDIES'}</span><span className="mode-card-arrow" aria-hidden="true">↗</span></span>
+            <span className="mode-card-bottom"><span className="mode-card-label">{mode.id === 'build' ? 'SELECTED WORK' : mode.id === 'feel' ? 'INTERACTIONS' : 'DESIGN APPROACH'}</span><span className="mode-card-arrow" aria-hidden="true">↗</span></span>
           </button>
         ))}
       </div>
@@ -593,27 +417,7 @@ function ModePanel() {
           <p>{activeMode.description}</p>
           <Link className="mode-action" to={activeMode.to}>{activeMode.action}<span aria-hidden="true">↗</span></Link>
         </div>
-        <div className="mode-selector">
-          <label htmlFor="mode-range">DRAG TO DISCOVER</label>
-          <input
-            id="mode-range"
-            className="mode-range"
-            type="range"
-            min="0"
-            max="2"
-            step="1"
-            value={activeIndex}
-            style={{ '--range-fill': `${activeIndex * 50}%` }}
-            aria-label="Select Build, Feel or Think mode"
-            aria-valuetext={activeMode.title}
-            aria-controls="mode-detail"
-            onChange={event => selectMode(Number(event.currentTarget.value))}
-          />
-          <div className="mode-range-labels" aria-hidden="true">
-            {portfolioModes.map((mode, index) => <span key={mode.id} className={index === activeIndex ? 'is-current' : ''}>{mode.number} {mode.title}</span>)}
-          </div>
-          <p className="mode-selector-hint">DRAG OR SELECT A MODE</p>
-        </div>
+
       </div>
     </section>
   );
@@ -639,13 +443,13 @@ function Home() {
               <span><em>effortless.</em></span>
             </h1>
 
-            <p className="hero-sub">Thoughtful interfaces. Useful interactions. Less friction.</p>
+            <p className="hero-sub">I’m Lakshay Pareek, a UI/UX designer with a frontend background. I design clear, responsive digital experiences across client websites and product concepts.</p>
 
             <div className="hero-actions">
               <Link className="button hero-primary-button magnetic" to="/#selected-work">
-                <span>EXPLORE THE WORK</span><b aria-hidden="true">↗</b>
+                <span>VIEW CASE STUDIES</span><b aria-hidden="true">↗</b>
               </Link>
-              <Link className="hero-secondary-link" to="/about">MEET THE DESIGNER <span aria-hidden="true">↓</span></Link>
+              <a className="hero-secondary-link" href={resumePdf} target="_blank" rel="noopener noreferrer">VIEW RESUME <span aria-hidden="true">↗</span></a>
             </div>
 
             <div className="hero-meta">
@@ -654,8 +458,8 @@ function Home() {
                 <strong>Information architecture · Interaction · UI</strong>
               </div>
               <div>
-                <span className="meta-label">ALSO</span>
-                <strong>Frontend-aware design</strong>
+                <span className="meta-label">AVAILABILITY</span>
+                <strong>Open to UI/UX internships</strong>
               </div>
             </div>
           </div>
@@ -741,6 +545,7 @@ function DesignLensSection() {
   const [flowEnabled, setFlowEnabled] = React.useState(true);
   const [feedbackEnabled, setFeedbackEnabled] = React.useState(true);
   const [formValues, setFormValues] = React.useState(initialFormValues);
+  const [visited, setVisited] = React.useState([]);
   const [currentStep, setCurrentStep] = React.useState('basics');
   const [formStatus, setFormStatus] = React.useState({ type: 'idle', message: '' });
   const [lastChanged, setLastChanged] = React.useState('flow');
@@ -756,7 +561,7 @@ function DesignLensSection() {
   const nextStepInfo = visibleSteps[currentStepIndex + 1];
   const previousStepInfo = visibleSteps[currentStepIndex - 1];
   const workspaceStyle = {
-    '--uxp-title-size': `${20 + hierarchy * 0.06}px`,
+    '--uxp-title-size': `${18 + hierarchy * 0.13}px`,
     '--uxp-title-weight': hierarchy > 70 ? 760 : hierarchy < 34 ? 570 : 650,
     '--uxp-primary-opacity': `${0.78 + hierarchy * 0.0022}`,
     '--uxp-primary-scale': `${0.97 + hierarchy * 0.0003}`,
@@ -765,18 +570,28 @@ function DesignLensSection() {
 
   const updateField = (field, value) => {
     setFormValues(previous => ({ ...previous, [field]: value }));
+    if (field === 'projectName') setVisited(v => v.filter(x => x !== 'basics'));
+    if (field === 'owner') setVisited(v => v.filter(x => x !== 'team'));
     if (formStatus.type !== 'idle') setFormStatus({ type: 'idle', message: '' });
   };
 
   const chooseStep = id => {
     if (!visibleSteps.some(step => step.id === id)) return;
+    const targetIndex = visibleSteps.findIndex(step => step.id === id);
+    const invalid = visibleSteps.slice(0, targetIndex).find(step => (step.id === 'basics' && !formValues.projectName.trim()) || (step.id === 'team' && !formValues.owner.trim()));
+    if (invalid) {
+      setCurrentStep(invalid.id);
+      setFormStatus({type:'error', message: invalid.id === 'basics' ? 'Add a project name before continuing.' : 'Add an owner before continuing.'});
+      return;
+    }
+    setVisited(v => [...new Set([...v, ...visibleSteps.slice(0, targetIndex).map(step => step.id)])]);
     setCurrentStep(id);
     setFormStatus({ type: 'idle', message: '' });
   };
 
   const handleFlowChange = nextValue => {
     setFlowEnabled(nextValue);
-    if (nextValue && currentStep === 'optional') setCurrentStep('basics');
+    if (nextValue && currentStep === 'optional') setCurrentStep(formValues.projectName.trim() ? 'team' : 'basics');
     setLastChanged('flow');
     setFormStatus({ type: 'idle', message: '' });
   };
@@ -797,8 +612,7 @@ function DesignLensSection() {
       return;
     }
     if (nextStepInfo) {
-      setCurrentStep(nextStepInfo.id);
-      setFormStatus({ type: 'idle', message: '' });
+      chooseStep(nextStepInfo.id);
     }
   };
 
@@ -822,12 +636,17 @@ function DesignLensSection() {
     setFlowEnabled(true);
     setFeedbackEnabled(true);
     setFormValues({ ...initialFormValues });
+    setVisited([]);
     setCurrentStep('basics');
     setFormStatus({ type: 'idle', message: '' });
     setLastChanged('flow');
     setSearchQuery('');
   };
 
+  const startEmpty = () => {
+    setFormValues({projectName:'', owner:'', dueDate:'', priority:'Medium', details:''});
+    setVisited([]); setCurrentStep('basics'); setFormStatus({type:'idle',message:''});
+  };
   const statusMessage = lastChanged === 'hierarchy'
     ? `Emphasis is ${hierarchyLabel.toLowerCase()}. The title and primary action respond to the hierarchy setting.`
     : lastChanged === 'feedback'
@@ -851,7 +670,7 @@ function DesignLensSection() {
             <span className="uxp-impact-marks" aria-hidden="true"><i /><i /><i /></span>
           </div>
           <aside className="uxp-intro-copy">
-            <p>Try a few design moves and see how a familiar interface becomes easier to use.</p>
+            <p>Try changing hierarchy, flow or feedback, then complete a sample project form. Start empty to explore required-field validation.</p>
             <span className="uxp-copy-dash" aria-hidden="true" />
             <strong>HIERARCHY · FLOW · FEEDBACK</strong>
           </aside>
@@ -912,12 +731,13 @@ function DesignLensSection() {
               </div>
               <div className="uxp-app-header">
                 <div className="uxp-app-brand"><span className="uxp-app-logo" aria-hidden="true">✦</span><strong>ProjectHub</strong></div>
-                <label className="uxp-search"><span aria-hidden="true">⌕</span><input type="search" value={searchQuery} onChange={event => setSearchQuery(event.target.value)} aria-label="Search workspace navigation" placeholder="Search anything…" /></label>
+                <label className="uxp-search"><span aria-hidden="true">⌕</span><input type="search" value={searchQuery} onChange={event => setSearchQuery(event.target.value)} aria-label="Search workspace navigation" placeholder="Search navigation…" /></label>
                 <div className="uxp-profile"><span className="uxp-profile-avatar">LP</span><span>Lakshay Pareek</span><b aria-hidden="true">⌄</b></div>
               </div>
 
               <div className="uxp-app-shell">
-                <aside className="uxp-app-sidebar" aria-label="ProjectHub navigation">
+                <aside className="uxp-app-sidebar" aria-label="Illustrative workspace navigation (not interactive)">
+                  <small className="uxp-demo-label">DEMO NAVIGATION</small>
                   {workspaceItems.length ? workspaceItems.map((item, index) => (
                     <span key={item} className={`uxp-app-nav-item ${item === 'Projects' ? 'is-current' : ''}`}><i aria-hidden="true">{['⌂', '▱', '☑', '▦', '♧', '▥', '⚙'][uxWorkspaceNavigation.indexOf(item)]}</i>{item}</span>
                   )) : <span className="uxp-no-results">No matching areas.</span>}
@@ -932,7 +752,7 @@ function DesignLensSection() {
                   <div className={`uxp-progress-steps ${flowEnabled ? 'is-concise' : 'is-expanded'}`} aria-label="Project creation progress">
                     {visibleSteps.map((step, index) => {
                       const isCurrent = currentStep === step.id;
-                      const isComplete = index < currentStepIndex;
+                      const isComplete = visited.includes(step.id) && (step.id !== 'basics' || !!formValues.projectName.trim()) && (step.id !== 'team' || !!formValues.owner.trim());
                       return <button key={step.id} className={`uxp-progress-step ${isCurrent ? 'is-current' : ''} ${isComplete ? 'is-complete' : ''}`} type="button" aria-current={isCurrent ? 'step' : undefined} onClick={() => chooseStep(step.id)}>
                         <span>{isComplete ? '✓' : index + 1}</span><small>{step.label}</small>
                       </button>;
@@ -965,7 +785,7 @@ function DesignLensSection() {
                     </div>}
 
                     {formStatus.message && <div className={`uxp-form-status is-${formStatus.type}`} role={formStatus.type === 'error' ? 'alert' : 'status'} aria-live={formStatus.type === 'error' ? 'assertive' : 'polite'}><span aria-hidden="true">{formStatus.type === 'error' ? '!' : '✓'}</span><p>{formStatus.message}</p></div>}
-                    {!formStatus.message && feedbackEnabled && <div className="uxp-form-status is-guidance" role="status"><span aria-hidden="true">✓</span><p>{currentStep === 'review' ? 'Details are ready for this local demonstration.' : 'Looks good — you can change these details later.'}</p></div>}
+                    {!formStatus.message && feedbackEnabled && <div className="uxp-form-status is-guidance" role="status"><span aria-hidden="true">i</span><p>{currentStep === 'review' ? 'Review your details before completing the demo.' : currentStep === 'basics' && !formValues.projectName.trim() ? 'Add a project name to continue.' : currentStep === 'team' && !formValues.owner.trim() ? 'Add an owner to continue.' : 'You can change these details later.'}</p></div>}
 
                     <div className="uxp-form-actions">
                       {previousStepInfo && <button type="button" className="uxp-secondary-action" onClick={() => chooseStep(previousStepInfo.id)}>← Back</button>}
@@ -985,7 +805,7 @@ function DesignLensSection() {
             <div className="uxp-current-experiment"><span className="uxp-grid-icon" aria-hidden="true">⠿</span><div><small>CURRENT EXPERIMENT</small><strong>{lastChangedLabel}</strong></div></div>
             <div className="uxp-status-indicators" aria-label="Current experiment settings"><span className={lastChanged === 'hierarchy' ? 'is-active' : ''} title={`Hierarchy: ${hierarchyLabel}`}><i />HIERARCHY <b>{hierarchyLabel}</b></span><span className={flowEnabled ? 'is-on' : ''} title={`Flow: ${flowEnabled ? 'on' : 'off'}`}><i />FLOW <b>{flowEnabled ? 'ON' : 'OFF'}</b></span><span className={feedbackEnabled ? 'is-on' : ''} title={`Feedback: ${feedbackEnabled ? 'on' : 'off'}`}><i />FEEDBACK <b>{feedbackEnabled ? 'ON' : 'OFF'}</b></span></div>
             <p className="uxp-status-message" aria-live="polite">{statusMessage}</p>
-            <button type="button" className="uxp-reset-button" onClick={resetExperiment}><span aria-hidden="true">↻</span> RESET EXPERIMENT</button>
+            <button type="button" className="uxp-reset-button uxp-empty-button" onClick={startEmpty}>START EMPTY</button><button type="button" className="uxp-reset-button" onClick={resetExperiment}><span aria-hidden="true">↻</span> RESET EXPERIMENT</button>
             <Link className="uxp-approach-cta" to="/about">EXPLORE MY DESIGN APPROACH <span aria-hidden="true">↗</span></Link>
           </div>
         </div>
@@ -1008,10 +828,6 @@ const selectedWorkScreens = {
   'trak-twin': {
     src: trakTwinHomepageShot,
     alt: 'TRAK TWIN travel companion homepage with destination discovery and companion matching context.'
-  },
-  'artist-portfolio': {
-    src: artPortfolioHeroShot,
-    alt: 'Artist portfolio landing page introducing the artist and selected artwork.'
   }
 };
 
@@ -1024,10 +840,7 @@ function SelectedWorkExplorer() {
   const hasLiveUrl = typeof project.live === 'string' && /^https?:\/\//i.test(project.live);
 
   const selectProject = slug => setSelectedSlug(slug);
-  const moveProject = direction => {
-    const nextIndex = (selectedIndex + direction + projectList.length) % projectList.length;
-    setSelectedSlug(projectList[nextIndex].slug);
-  };
+
 
   return (
     <section className="work-featured container sw-explorer" id="selected-work" aria-labelledby="selected-work-heading">
@@ -1035,7 +848,7 @@ function SelectedWorkExplorer() {
         <span className="sw-square" aria-hidden="true" />
         <span className="sw-topline-label">SELECTED WORK / PROJECT EXPLORER</span>
         <span className="sw-topline-rule" aria-hidden="true" />
-        <span className="sw-topline-count">04 PROJECTS · SELECT TO EXPLORE</span>
+        <span className="sw-topline-count">{String(projectList.length).padStart(2, '0')} PROJECTS · SELECT TO EXPLORE</span>
         <span className="sw-coral-mark" aria-hidden="true">///</span>
       </div>
 
@@ -1051,7 +864,7 @@ function SelectedWorkExplorer() {
           </div>
         </div>
         <aside className="sw-intro-aside" aria-label="About this selection">
-          <p>A collection of real projects where strategy, design and technology come together to create meaningful solutions.</p>
+          <p>Client work and product concepts — with the decisions, evidence and constraints behind each interface.</p>
           <span className="sw-aside-rule" aria-hidden="true" />
           <span className="sw-aside-label">UI/UX · PRODUCT · CREATIVE</span>
         </aside>
@@ -1061,8 +874,8 @@ function SelectedWorkExplorer() {
         <div className="sw-selector-column">
           <div className="sw-selector-list" role="group" aria-label="Select a project to preview">
             {projectList.map((item, index) => (
+              <div key={item.slug} className="sw-project-entry">
               <button
-                key={item.slug}
                 type="button"
                 className={`sw-project-card ${item.slug === project.slug ? 'is-selected' : ''}`}
                 aria-pressed={item.slug === project.slug}
@@ -1077,29 +890,17 @@ function SelectedWorkExplorer() {
                 <span className="sw-card-bottom">
                   <span className="sw-card-copy">
                     <strong>{item.title}</strong>
-                    <small>{item.subtitle}</small>
+                    <small>{projectDetails[item.slug].type}</small>
                   </span>
-                  <span className="sw-card-arrow" aria-hidden="true">→</span>
+                  <img className="sw-card-thumbnail" src={item.image} alt="" loading="lazy" decoding="async" />
                 </span>
               </button>
+              <Link className="sw-direct-link" to={`/work/${item.slug}`}>Read {item.title} case study <span aria-hidden="true">↗</span></Link>
+              </div>
             ))}
           </div>
 
-          <div className="sw-pagination">
-            <div className="sw-pagination-dots" role="group" aria-label="Choose featured project">
-              {projectList.map((item, index) => (
-                <button
-                  key={item.slug}
-                  type="button"
-                  className={`sw-pagination-dot ${item.slug === project.slug ? 'is-current' : ''}`}
-                  onClick={() => selectProject(item.slug)}
-                  aria-label={`Show project ${index + 1}: ${item.title}`}
-                  aria-pressed={item.slug === project.slug}
-                />
-              ))}
-            </div>
-            <span>CLICK A PROJECT TO PREVIEW</span>
-          </div>
+          <Link className="sw-all-work" to="/work">View all {projectList.length} projects ↗</Link>
         </div>
 
         <article className="sw-preview-shell" aria-label={`${project.title} project preview`}>
@@ -1133,10 +934,7 @@ function SelectedWorkExplorer() {
                 </div>
                 <div className="sw-preview-actions">
                   <Link className="sw-case-study-cta" to={`/work/${project.slug}`}>EXPLORE CASE STUDY <span aria-hidden="true">↗</span></Link>
-                  <div className="sw-project-navigation">
-                    <button type="button" onClick={() => moveProject(-1)} aria-label="Previous project" title="Previous project">←</button>
-                    <button type="button" onClick={() => moveProject(1)} aria-label="Next project" title="Next project">→</button>
-                  </div>
+
                 </div>
               </div>
 
@@ -1147,7 +945,7 @@ function SelectedWorkExplorer() {
                 </div>
                 <div className="sw-meta-field">
                   <span>PROJECT TYPE</span>
-                  <strong>{project.kicker}</strong>
+                  <strong>{projectDetails[project.slug].type}</strong>
                 </div>
                 {hasLiveUrl && (
                   <a className="sw-live-link" href={project.live} target="_blank" rel="noopener noreferrer">
@@ -1181,9 +979,9 @@ function FeaturedProject({ project, reverse }) {
       </Link>
 
       <div className="feature-copy">
-        <div className="feature-index">{project.number} / 04</div>
+        <div className="feature-index">{project.number} / {String(projectList.length).padStart(2, '0')}</div>
         <div className="feature-text">
-          <span className="feature-kicker">{project.role}</span>
+          <span className="feature-kicker">{projectDetails[project.slug].type} · {project.role}</span>
           <h3>{project.title}</h3>
           <h4>{project.subtitle}</h4>
           <p>{project.summary}</p>
@@ -1458,7 +1256,7 @@ function Work() {
           <div className="eyebrow"><span className="dot" /> WORK</div>
           <h1>Selected work, with the thinking behind it.</h1>
         </div>
-        <p>Four projects across professional services, complex intelligence, travel products and creative portfolio design.</p>
+        <p>Three projects across professional services, complex intelligence and travel products.</p>
       </div>
 
       <div className="work-archive">
@@ -1467,994 +1265,6 @@ function Work() {
         ))}
       </div>
     </div>
-  );
-}
-
-function ProjectPage({ project }) {
-  useReveal();
-
-  if (project.slug === 'vidhinaad') {
-    return <VidhinaadCaseStudy project={project} />;
-  }
-
-  if (project.slug === 'crimenet') {
-    return <CrimenetCaseStudy project={project} />;
-  }
-
-  if (project.slug === 'trak-twin') {
-    return <TrakTwinCaseStudy project={project} />;
-  }
-
-  if (project.slug === 'artist-portfolio') {
-    return <ArtistPortfolioCaseStudy project={project} />;
-  }
-
-  return (
-    <div className={`case-study page-top case-${project.tone}`}>
-      <section className="case-hero container" data-reveal>
-        <div className="case-topline">
-          <span className="eyebrow"><span className="dot" /> PROJECT {project.number}</span>
-          <Link className="case-back" to="/work">← All work</Link>
-        </div>
-
-        <div className="case-title-wrap">
-          <div>
-            <span className="case-kicker">{project.kicker}</span>
-            <h1>{project.title}</h1>
-            <p>{project.summary}</p>
-          </div>
-          <div className="case-facts">
-            <div><span>ROLE</span><strong>{project.role}</strong></div>
-            <div><span>FOCUS</span><strong>Information architecture · Interaction · UI</strong></div>
-            <div><span>LINK</span><a href={project.live} target="_blank" rel="noreferrer">Open live product ↗</a></div>
-          </div>
-        </div>
-      </section>
-
-      <section className="case-image-wrap container" data-reveal>
-        <div className="case-image-ambient" />
-        <div className="case-image">
-          <img src={project.image} alt={`${project.title} full project preview`} loading="eager" decoding="async" />
-          <div className="case-image-caption">
-            <span>{project.number} / FINAL INTERFACE</span>
-            <span>SCROLL TO EXPLORE</span>
-          </div>
-        </div>
-      </section>
-
-      <CaseSection title="The problem" index="01"><p>{project.problem}</p></CaseSection>
-      <CaseSection title="Who is it for?" index="02"><p>{project.users}</p></CaseSection>
-      <CaseSection title="My responsibility" index="03"><p>{project.responsibility}</p></CaseSection>
-
-      <section className="case-section case-workflow" data-reveal>
-        <div className="container">
-          <div className="case-section-top">
-            <span>04</span>
-            <div className="case-section-label">THE WORKFLOW</div>
-          </div>
-          <div className="case-flow-line" />
-          <div className="case-workflow-grid">
-            {project.workflow.map((step, i) => (
-              <div className="case-flow-step" key={step}>
-                <span>{String(i + 1).padStart(2, '0')}</span>
-                <strong>{step}</strong>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="case-section case-decisions" data-reveal>
-        <div className="container">
-          <div className="case-section-top">
-            <span>05</span>
-            <div className="case-section-label">KEY DESIGN DECISIONS</div>
-          </div>
-          <div className="decision-list">
-            {project.decisions.map(([title, body], i) => (
-              <DecisionRow key={title} index={i + 1} title={title} body={body} />
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="case-end container" data-reveal>
-        <div>
-          <div className="eyebrow"><span className="dot" /> TAKE A CLOSER LOOK</div>
-          <h2>See the product in context.</h2>
-        </div>
-        <a className="button button-primary" href={project.live} target="_blank" rel="noreferrer">Open project <span>↗</span></a>
-      </section>
-    </div>
-  );
-}
-
-
-function ArtistPortfolioCaseStudy({ project }) {
-  const artworks = [
-    { title: 'Demon Slayer', category: 'Anime', year: '2026', medium: 'Graphite / Pencil', image: artDemon },
-    { title: 'Dragon', category: 'Illustration', year: '2026', medium: 'Graphite / Pencil', image: artDragon },
-    { title: 'Eiffel Tower', category: 'Ink', year: '2026', medium: 'Fineliner / Ink', image: artEiffel },
-    { title: 'The Eye', category: 'Portraits', year: '2026', medium: 'Graphite / Pencil', image: artEye },
-    { title: 'Hanuman', category: 'Mythology', year: '2026', medium: 'Graphite / Pencil', image: artHanuman },
-    { title: 'Luffy', category: 'Anime', year: '2026', medium: 'Graphite / Pencil', image: artLuffy },
-    { title: 'Old Soul', category: 'Portraits', year: '2026', medium: 'Graphite / Pencil', image: artOldMan },
-    { title: 'Colour Study', category: 'Painting', year: '2026', medium: 'Mixed Media', image: artPainting },
-    { title: 'Virat', category: 'Portraits', year: '2026', medium: 'Graphite / Pencil', image: artVirat },
-    { title: 'Heisenberg', category: 'Portraits', year: '2026', medium: 'Graphite / Pencil', image: artWalter }
-  ];
-
-  const journey = [
-    ['INTRODUCE', 'Understand who created the work.'],
-    ['DISCOVER', 'Enter the selected collection.'],
-    ['FILTER', 'Narrow the collection when a visitor has a specific interest.'],
-    ['VIEW', 'Open an artwork in a focused viewing state.'],
-    ['UNDERSTAND', 'See title, category, year and medium.'],
-    ['CONNECT', 'Move naturally toward Contact.']
-  ];
-
-  const decisions = [
-    ['01', 'ARTWORK-FIRST PRESENTATION', 'The interface could compete with the artwork.', 'Use the UI as a frame because the artwork is the actual content.', 'Hero + Works visual evidence'],
-    ['02', 'EXPRESSIVE VISUAL DIRECTION', 'A generic gallery would not communicate the artist’s personality.', 'Use warm paper, expressive typography, thin linework and controlled colour accents.', 'Hero / About visual evidence'],
-    ['03', 'FOCUSED ARTWORK EXPLORATION', 'A thumbnail grid is not enough for studying individual work.', 'Use a dedicated artwork viewer with metadata and Previous / Next navigation.', 'Artwork viewer interaction'],
-    ['04', 'RESPONSIVE EXPERIENCE', 'Artwork-heavy compositions can break on small screens.', 'Adapt layout and artwork presentation across breakpoints while preserving the work.', 'Responsive behavior'],
-  ];
-
-  const screenshot = (item, className = '') => (
-    <div className={`ap-visual ${className}`}>
-      <img src={item.image} alt={item.title} loading="lazy" />
-      <div className="ap-visual-meta"><span>{item.category}</span><strong>{item.title}</strong><span>{item.year} · {item.medium}</span></div>
-    </div>
-  );
-
-  return (
-    <div className="case-study page-top case-artist-portfolio">
-      <section className="case-hero container ap-hero" data-reveal>
-        <div className="case-topline">
-          <span className="eyebrow"><span className="dot" /> PROJECT {project.number}</span>
-          <Link className="case-back" to="/work">← All work</Link>
-        </div>
-        <div className="case-title-wrap">
-          <div><span className="case-kicker">CREATIVE PORTFOLIO</span><h1>ART PORTFOLIO</h1><p>An interactive artist portfolio designed to present artwork in a more engaging and visually expressive way while communicating the artist’s identity and creative process.</p></div>
-          <div className="case-facts"><div><span>ROLE</span><strong>UI/UX Design</strong></div><div><span>TYPE</span><strong>Personal UI/UX Project</strong></div><div><span>FOCUS</span><strong>Information Architecture · Interaction Design · Visual Storytelling</strong></div><div><span>COLLECTION</span><strong>10 selected artworks</strong></div></div>
-        </div>
-        <div className="ap-live-evidence"><CaseStudyImage src={artPortfolioHeroShot} alt="Actual desktop homepage of Lakshay Pareek's artist portfolio" loading="eager" /></div>
-      </section>
-
-      <section className="case-section ap-section" data-reveal><div className="container"><div className="case-section-top"><span>01</span><div className="case-section-label">THE PROBLEM</div></div><div className="ap-split ap-problem"><div><h2>A collection of artwork shouldn’t feel like a file dump.</h2><p>A conventional static gallery can show images without giving visitors much sense of the artist, hierarchy or discovery. I wanted a guided but non-linear experience where visitors could understand who I am, explore different kinds of work, inspect individual pieces and reach out naturally.</p></div><div className="ap-problem-grid">{[['01','LIMITED CONTEXT','An image alone says little about its creator.'],['02','WEAK DISCOVERY','A mixed collection can become repetitive or difficult to navigate.'],['03','POOR VIEWING EXPERIENCE','A thumbnail grid does not necessarily provide an ideal way to study individual work.']].map(([n,t,d])=><div key={n}><span>{n}</span><strong>{t}</strong><p>{d}</p></div>)}</div></div></div></section>
-
-      <section className="case-section ap-section" data-reveal><div className="container"><div className="case-section-top"><span>02</span><div className="case-section-label">AUDIENCE + GOALS</div></div><div className="ap-split"><div><h2>Designed for people who want to explore the work and the artist behind it.</h2><p>Primary audience: people exploring the artwork, including art enthusiasts and people considering a commission or collaboration.</p><div className="ap-tag-row"><span>Potential commissioners</span><span>Creative collaborators</span><span>Social-media visitors</span><span>Recruiters evaluating UI/UX work</span></div></div><div className="ap-goals"><span>VISITOR GOALS</span>{['Discover the artist','Scan the collection','Filter by interest','Open individual work','Understand artwork context','Continue exploring','Contact the artist'].map((x,i)=><div key={x}><b>{String(i+1).padStart(2,'0')}</b>{x}</div>)}</div></div></div></section>
-
-      <section className="case-section ap-section ap-collection" data-reveal>
-        <div className="container">
-          <div className="case-section-top">
-            <span>03</span>
-            <div className="case-section-label">CURATING THE COLLECTION</div></div>
-            <div className="ap-intro"><h2>The portfolio is a selected studio wall, not an archive.</h2><p>The collection contains 10 selected works so the portfolio feels focused rather than like a complete archive. The work spans portraits, characters, mythology, architecture, illustration, ink and colour-led experiments.</p></div>
-            
-                <CaseStudyImage src={artPortfolioCollectionShot} alt="Actual Art Portfolio works collection with artwork tiles and category navigation" className="ap-collection-shot" /></div></section>
-
-      <section className="case-section ap-section" data-reveal><div className="container"><div className="case-section-top"><span>04</span><div className="case-section-label">INFORMATION ARCHITECTURE</div></div><div className="ap-ia"><div className="ap-ia-node root">HOME</div><div className="ap-ia-line"/><div className="ap-ia-children"><div><strong>ABOUT</strong><span>Establish authorship + identity</span></div><div><strong>WORKS</strong><span>Primary discovery destination</span></div><div><strong>CONTACT</strong><span>Next step after interest</span></div></div></div><p className="ap-note">The implementation is a single-page experience using anchored navigation. The structure keeps the artwork close: Home introduces, About establishes authorship, Works drives discovery and Contact provides the next step.</p></div></section>
-
-      <section className="case-section ap-section" data-reveal><div className="container"><div className="case-section-top"><span>05</span><div className="case-section-label">THE VISITOR JOURNEY</div></div><h2>From meeting the artist to exploring the work.</h2><div className="ap-journey">{journey.map(([t,d],i)=><div key={t} className="ap-journey-step"><span>{String(i+1).padStart(2,'0')}</span><strong>{t}</strong><p>{d}</p>{i<journey.length-1&&<b>↓</b>}</div>)}</div><div className="ap-journey-line"><span>INTRODUCE</span><i>→</i><span>DISCOVER</span><i>→</i><span>FILTER</span><i>→</i><span>VIEW</span><i>→</i><span>UNDERSTAND</span><i>→</i><span>CONNECT</span></div></div></section>
-
-      <section className="case-section ap-section ap-feature" data-reveal><div className="container"><div className="case-section-top"><span>06</span><div className="case-section-label">ARTWORK-FIRST PRESENTATION</div></div><div className="ap-feature-grid"><div><h2>The interface frames the artwork. It doesn’t compete with it.</h2><p>The visual system adds personality while keeping the artwork dominant. Motion, colour accents, cards and navigation are supporting layers rather than the main visual subject.</p><div className="ap-principle"><span>HIERARCHY</span><strong>ARTWORK → ARTIST IDENTITY → EXPERIENCE → UI DECORATION</strong></div></div>{screenshot(artworks[7], 'ap-feature-visual')}</div></div></section>
-
-      <section className="case-section ap-section" data-reveal><div className="container"><div className="case-section-top"><span>07</span><div className="case-section-label">DESIGNING ARTWORK DISCOVERY</div></div><div className="ap-split ap-discovery"><div>{screenshot(artworks[0])}</div><div><h2>Give visitors freedom to browse, with filters when they need them.</h2><div className="ap-evidence-list"><div><strong>CURATED ORDER</strong><p>Artwork is arranged as a selected sequence rather than a database.</p></div><div><strong>OPTIONAL FILTERING</strong><p>Visitors can filter by broad interest when they already know what kind of work they want to see.</p></div><div><strong>VISUAL PRIORITY</strong><p>Artwork remains the main discovery cue.</p></div></div><p>Filtering is an optional shortcut, not the main navigation model. Visitors can browse naturally or narrow the collection by interest.</p></div></div></div></section>
-
-      <section className="case-section ap-section ap-viewer" data-reveal><div className="container"><div className="case-section-top"><span>08</span><div className="case-section-label">DESIGNING THE ARTWORK VIEWER</div></div><div className="ap-viewer-head"><h2>A gallery needs a viewing experience, not just a grid.</h2><p>The implemented viewer turns a static gallery card into an intentional viewing task: focus on one piece, retain its context, and move through the collection without returning to the grid.</p></div><CaseStudyImage src={artPortfolioViewerShot} alt="Actual focused artwork viewer showing the selected artwork and contextual details" className="ap-viewer-product-shot" /><div className="ap-viewer-features">{[['01','FOCUSED VIEWING','Clicking artwork opens a focused modal-style viewer.'],['02','PRESERVED COMPOSITION','object-fit: contain keeps the piece from being unnecessarily cropped.'],['03','CONTEXT','Title, category, year and medium remain visible.'],['04','PREVIOUS / NEXT','Visitors can move through adjacent artworks without closing the viewer.'],['05','ESCAPE','The viewer can be closed with Escape.'],['06','BACKGROUND LOCK','Background scrolling is locked while the viewer is open.']].map(([n,t,d])=><div key={n}><span>{n}</span><strong>{t}</strong><p>{d}</p></div>)}</div></div></section>
-
-      <section className="case-section ap-section" data-reveal><div className="container"><div className="case-section-top"><span>09</span><div className="case-section-label">BUILDING THE ARTIST IDENTITY</div></div><div className="ap-split ap-identity"><div><h2>The collection needed an author, not just an interface.</h2><p>The About section establishes authorship before visitors enter deeper exploration, while remaining concise enough to keep the artwork close to the front of the experience.</p><div className="ap-identity-tags">{['GRAPHITE','INK','COLOUR','PORTRAITS','CHARACTERS','MYTHOLOGY','ILLUSTRATION','OBSERVATION','DETAIL','PATIENCE'].map(x=><span key={x}>{x}</span>)}</div></div><div className="ap-character ap-about-screenshot-wrap"><CaseStudyImage src={artPortfolioAboutShot} alt="Actual About section introducing the artist and creative identity" className="ap-about-shot" /></div></div></div></section>
-
-      <section className="case-section ap-section" data-reveal><div className="container"><div className="case-section-top"><span>10</span><div className="case-section-label">RESPONSIVE EXPERIENCE</div></div><div className="ap-responsive"><div><h2>The studio wall adapts without losing its character.</h2><p>The source implementation adapts the artwork layout, navigation and spacing across breakpoints while keeping the artwork proportions visible and the viewer focused. No separate mobile screenshots are claimed here; the evidence is the responsive frontend implementation itself.</p></div><div className="ap-responsive-evidence-note"><span>SCREENSHOT EVIDENCE</span><p>No separate desktop, tablet or mobile captures were supplied for this project beyond the product screenshots shown elsewhere in this case study. Responsive behavior is part of the frontend implementation; no simulated device layouts are presented as actual screenshots.</p></div></div></div></section>
-
-      <section className="case-section ap-section ap-walkthrough" data-reveal><div className="container"><div className="case-section-top"><span>11</span><div className="case-section-label">FINAL PRODUCT WALKTHROUGH</div></div><div className="ap-walkthrough-intro"><h2>The final experience, from arrival to contact.</h2><p>The product is a one-page interactive artist portfolio: the content is curated, discovery is optional, and individual work gets its own focused viewing moment. The screens above show the specific interactions in context; this full-page capture lets you inspect the overall composition without repeating those screenshots.</p></div><CaseStudyImage src={artPortfolioFinalShot} alt="Full-page capture of the finished artist portfolio, from landing experience through the artwork collection and contact" mode="scroll" className="ap-final-product-shot" /></div></section>
-
-      <section className="case-section ap-section" data-reveal><div className="container"><div className="case-section-top"><span>12</span><div className="case-section-label">KEY DESIGN DECISIONS</div></div><div className="ap-decisions">{decisions.map(([n,t,p,d,e])=><div key={n} className="ap-decision"><div className="ap-decision-head"><span>{n}</span><strong>{t}</strong></div><div><small>PROBLEM</small><p>{p}</p></div><div><small>DECISION</small><p>{d}</p></div><div><small>WHY</small><p>{t==='ARTWORK-FIRST PRESENTATION'?'The artwork is the actual content.':t==='EXPRESSIVE VISUAL DIRECTION'?'Create a recognizable studio-wall atmosphere.':t==='FOCUSED ARTWORK EXPLORATION'?'Give each piece its own viewing moment without losing collection context.':'Preserve the composition and interaction model across screen sizes.'}</p></div><div className="ap-evidence"><small>VISUAL EVIDENCE</small><span>{e}</span></div></div>)}</div></div></section>
-
-      <section className="case-section ap-section" data-reveal><div className="container"><div className="case-section-top"><span>13</span><div className="case-section-label">OUTCOME</div></div><div className="ap-outcome"><div><h2>A digital studio wall built around the work.</h2><p>The result is a focused interactive artist portfolio that combines curated artwork, artist context, category discovery and focused artwork viewing in one responsive experience.</p><p>Instead of treating the artwork as a list of images, the portfolio makes the presentation itself part of the experience.</p></div><div className="ap-outcome-points"><span>10 selected artworks</span><span>Category filtering</span><span>Artwork metadata</span><span>Focused viewer</span><span>Previous / Next navigation</span><span>Responsive frontend</span></div></div></div></section>
-
-      <section className="case-section ap-section" data-reveal><div className="container"><div className="case-section-top"><span>14</span><div className="case-section-label">REFLECTION</div></div><div className="ap-reflection"><div><h2>What I learned</h2><p>Artwork needs a viewing system, not just a grid.</p><p>Designing the portfolio made me think more carefully about the relationship between content and interface. The UI can add personality and guidance, but it should remain secondary to the artwork itself.</p></div><div><h2>What I would improve in V2</h2><p>I would test the browsing flow with real viewers and refine discovery, accessibility and artwork-detail presentation based on observed behaviour.</p></div></div></div></section>
-
-      <section className="case-end container ap-end" data-reveal><div><div className="eyebrow"><span className="dot" /> LIVE PROJECT</div><h2>See the artist portfolio in the browser.</h2><p>A personal frontend project built around artwork discovery, visual storytelling and focused viewing.</p></div><div className="ap-end-actions"><a className="button button-primary" href={project.live} target="_blank" rel="noreferrer">View the portfolio <span>↗</span></a><Link className="button button-secondary" to="/work/trak-twin">Next case study <span>→</span></Link></div></section>
-    </div>
-  );
-}
-
-function VidhinaadCaseStudy({ project }) {
-  const ia = [
-    ['Home', 'Positioning', 'Trust / credibility', 'Practice areas', 'Why choose', 'Founding partners', 'Consultation CTA'],
-    ['About', 'Mission', 'Vision', 'Values', 'Reasons to choose'],
-    ['Services', 'Practice areas', 'Detailed services', 'How we work', 'Industries served'],
-    ['Contact', 'Consultation / enquiry form'],
-  ];
-
-  const journey = [
-    ['01', 'Land on Home', 'Understand what VIDHINAAD is and the kind of legal help it provides.'],
-    ['02', 'Review practice areas', 'Identify a relevant area without reading the entire site.'],
-    ['03', 'Build confidence', 'Use credibility, reasons to choose and partner expertise to continue evaluating.'],
-    ['04', 'See consultation CTA', 'Move naturally from evaluation to the next action.'],
-    ['05', 'Open Contact', 'Reach a dedicated consultation experience.'],
-    ['06', 'Submit enquiry', 'Provide the minimum context needed and receive confirmation.'],
-  ];
-
-  const decisions = [
-    ['01', 'Restrained visual identity', 'The site needed authority without feeling cold or dated.', 'Navy and warm ivory form the base, with restrained gold accents and serif-led display moments.'],
-    ['02', 'Home-page information hierarchy', 'Visitors need immediate positioning and enough evidence to continue evaluating.', 'The page progressively moves from positioning → credibility → practice areas → reasons to choose → partners → consultation.'],
-    ['03', 'Consultation actions stay visible', 'A visitor may become ready to enquire at different points in the journey.', 'Consultation actions remain available through sticky navigation and meaningful points in the experience without making the site feel aggressively sales-led.'],
-    ['04', 'Progressive service disclosure', 'A long legal-service list can become difficult to scan.', 'Services are grouped into practice areas, with additional detail revealed through expandable content.'],
-    ['05', 'Responsive behavior is structural', 'The same information has to remain usable on smaller screens.', 'Grids collapse, navigation simplifies, forms reflow and paired actions stack rather than simply shrinking the desktop layout.'],
-  ];
-
-  return (
-    <div className="case-study page-top case-navy case-vidhinaad">
-      <section className="case-hero container" data-reveal>
-        <div className="case-topline">
-          <span className="eyebrow"><span className="dot" /> PROJECT 01 · REAL CLIENT WORK</span>
-          <Link className="case-back" to="/work">← All work</Link>
-        </div>
-        <div className="case-title-wrap">
-          <div>
-            <span className="case-kicker">LEGAL PRACTICE</span>
-            <h1>VIDHINAAD</h1>
-            <p>A responsive legal-practice website designed to make expertise easier to understand, establish credibility and give prospective clients a clear path to consultation.</p>
-          </div>
-          <div className="case-facts">
-            <div><span>ROLE</span><strong>UI/UX Designer + Frontend Developer</strong></div>
-            <div><span>DELIVERED</span><strong>Live responsive website</strong></div>
-            <div><span>LINK</span><a href={project.live} target="_blank" rel="noreferrer">Open live website ↗</a></div>
-          </div>
-        </div>
-      </section>
-
-      <section className="case-image-wrap container" data-reveal>
-        <div className="case-image-ambient" />
-        <div className="case-image">
-          <CaseStudyImage src={vidhinaadHomeDesktopShot} alt="VIDHINAAD desktop homepage showing its positioning, consultation actions and visual direction" loading="eager" className="v-home-desktop-shot" />
-          <div className="case-image-caption"><span>FINAL INTERFACE / DESKTOP</span><span>VIDHINAAD.COM</span></div>
-        </div>
-      </section>
-
-      <section className="case-section case-snapshot" data-reveal>
-        <div className="container">
-          <div className="case-section-top"><span>00</span><div className="case-section-label">PROJECT SNAPSHOT</div></div>
-          <div className="v-snapshot-grid">
-            <div><span>PROJECT</span><strong>VIDHINAAD</strong></div>
-            <div><span>TYPE</span><strong>Real legal practice / service website</strong></div>
-            <div><span>ROLE</span><strong>UI/UX Design + Frontend Development</strong></div>
-            <div><span>STATUS</span><strong>Live</strong></div>
-            <div><span>STACK</span><strong>React · Vite · Tailwind CSS · React Router · Framer Motion</strong></div>
-            <div><span>DELIVERY</span><strong>Responsive production website + enquiry flow</strong></div>
-          </div>
-        </div>
-      </section>
-
-      <CaseSection title="Context / challenge" index="01">
-        <p>Potential clients needed to understand who VIDHINAAD is, what legal problems it can help with, why they should trust the firm, who is behind the practice and what they should do next. The challenge was to communicate broad legal expertise without overwhelming visitors with dense information.</p>
-      </CaseSection>
-
-      <section className="case-section case-users" data-reveal>
-        <div className="container case-text-grid">
-          <div className="case-section-top"><span>02</span><div className="case-section-label">USERS + GOALS</div></div>
-          <div className="v-users-content">
-            <div className="v-user-groups">
-              <div><span>PRIMARY</span><strong>Business owners, startup founders and individuals seeking legal assistance.</strong></div>
-              <div><span>SECONDARY</span><strong>Existing clients, referrals, professional contacts and visitors evaluating the firm.</strong></div>
-            </div>
-            <div className="v-question-list">
-              <div className="v-question-heading">The experience should help a visitor answer:</div>
-              {['What does VIDHINAAD do?', 'Can VIDHINAAD help with my legal need?', 'What services are available?', 'Who are the professionals behind the firm?', 'Why should I trust them?', 'What should I do next?'].map((q, i) => <div key={q}><span>{String(i+1).padStart(2,'0')}</span><strong>{q}</strong></div>)}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="case-section case-ia" data-reveal>
-        <div className="container">
-          <div className="case-section-top"><span>03</span><div className="case-section-label">INFORMATION ARCHITECTURE</div></div>
-          <div className="v-ia-intro"><h2>Keep the evaluation journey shallow, but complete.</h2><p>Founding Partners stays inside Home as an anchor section rather than becoming another top-level page. This keeps credibility close to positioning and services while avoiding unnecessary navigation depth.</p></div>
-          <div className="v-ia-map">
-            {ia.map(([title, ...items]) => <div className="v-ia-node" key={title}><div className="v-ia-title">{title}</div><div className="v-ia-items">{items.map(item => <span key={item}>{item}</span>)}</div></div>)}
-          </div>
-          <CaseStudyImage src={vidhinaadServicesShot} alt="VIDHINAAD services page showing the practice-area hierarchy and service details" mode="scroll" className="v-services-shot" />
-          <div className="v-ia-footer"><span>HOME</span><b>→</b><span>ABOUT</span><b>→</b><span>SERVICES</span><b>→</b><span>CONTACT</span><em>Founding Partners remains an intentional Home anchor.</em></div>
-        </div>
-      </section>
-
-      <section className="case-section case-journey" data-reveal>
-        <div className="container">
-          <div className="case-section-top"><span>04</span><div className="case-section-label">USER JOURNEY</div></div>
-          <div className="v-journey-grid">{journey.map(([n,t,d]) => <div className="v-journey-step" key={n}><span>{n}</span><div><strong>{t}</strong><p>{d}</p></div></div>)}</div>
-          <div className="v-alt-routes"><span>ALTERNATIVE ROUTES</span><strong>Home → Services → Relevant service → Consultation → Contact</strong><strong>Home → About → Consultation → Contact</strong><strong>Home → Founding Partners → Consultation → Contact</strong></div>
-          <CaseStudyImage src={vidhinaadPartnersShot} alt="VIDHINAAD Founding Partners section showing the legal team and professional presentation" className="v-partners-shot" />
-        </div>
-      </section>
-
-      <section className="case-section case-iteration" data-reveal>
-        <div className="container case-text-grid">
-          <div className="case-section-top"><span>05</span><div className="case-section-label">EARLY STRUCTURE & ITERATION</div></div>
-          <div className="v-iteration">
-            <h2>No fabricated wireframes. The final interface is the evidence.</h2>
-            <p>There are no formal saved low-fidelity wireframes in the project materials. The experience was developed iteratively at the section and component level, focusing on hierarchy, service grouping, CTA placement, responsive behavior and content structure.</p>
-            <div className="v-iteration-points"><span>PAGE HIERARCHY</span><span>SERVICE GROUPING</span><span>CTA PLACEMENT</span><span>RESPONSIVE BEHAVIOR</span><span>CONTENT STRUCTURE</span></div>
-          </div>
-        </div>
-      </section>
-
-      <section className="case-section case-visual-system" data-reveal>
-        <div className="container">
-          <div className="case-section-top"><span>06</span><div className="case-section-label">VISUAL DIRECTION</div></div>
-          <div className="v-visual-grid">
-            <div className="v-palette"><div className="v-palette-swatch v-navy">DEEP NAVY</div><div className="v-palette-swatch v-gold">MUTED GOLD</div><div className="v-palette-swatch v-ivory">WARM IVORY</div><div className="v-palette-swatch v-white">LIGHT SURFACES</div><div className="v-palette-swatch v-ink">DARK TEXT</div></div>
-            <div className="v-type-spec"><span>TYPE SYSTEM</span><h2>Editorial character.<br /><em>Interface clarity.</em></h2><p>Inter carries navigation, forms and body copy. A Cormorant Garamond-style serif treatment adds legal/editorial character to major display moments.</p></div>
-          </div>
-        </div>
-      </section>
-
-      <section className="case-section case-decisions v-decisions" data-reveal>
-        <div className="container">
-          <div className="case-section-top"><span>07</span><div className="case-section-label">KEY DESIGN DECISIONS</div></div>
-          <div className="v-decision-grid">{decisions.map(([n,t,p,r]) => <div className="v-decision-card" key={n}><span>{n}</span><h3>{t}</h3><div><small>PROBLEM</small><p>{p}</p></div><div><small>DECISION / WHY</small><p>{r}</p></div></div>)}</div>
-        </div>
-      </section>
-
-      <section className="case-section case-final-experience" data-reveal>
-        <div className="container">
-          <div className="case-section-top"><span>08</span><div className="case-section-label">FINAL EXPERIENCE</div></div>
-          <div className="v-final-head"><h2>One product, five key moments.</h2><p>The final interface is organized around the questions a prospective client needs answered, from first impression through consultation.</p></div>
-          <div className="v-final-visual"><CaseStudyImage src={vidhinaadHomeFullpageShot} alt="Full-page VIDHINAAD homepage capture showing the complete journey from positioning to consultation" mode="scroll" className="v-final-fullpage-shot" showHint={false} /><div className="v-final-overlay"><span>HOME / FULL-PAGE</span><strong>Positioning → credibility → services → partners → consultation</strong></div></div>
-          <div className="v-page-moments">
-            {[
-              ['HOME', 'Orientation + conversion', 'The main page progressively answers what VIDHINAAD does, why it is credible and what to do next.'],
-              ['ABOUT', 'Purpose + principles', 'Mission, vision, values and reasons to choose the firm move from high-level purpose to practical differentiation.'],
-              ['SERVICES', 'Expertise discovery', 'Practice areas, detailed services, how the firm works and industries served help visitors determine relevance.'],
-              ['FOUNDING PARTNERS', 'Credibility inside Home', 'Partner portraits, roles and expertise provide a scannable trust signal without adding another top-level route.'],
-              ['CONTACT', 'Consultation flow', 'The enquiry form asks for the minimum context needed to understand the request and establish a contact method.']
-            ].map(([t,s,d]) => <div key={t}><span>{t}</span><strong>{s}</strong><p>{d}</p></div>)}
-          </div>
-        </div>
-      </section>
-
-      <section className="case-section case-responsive" data-reveal>
-        <div className="container">
-          <div className="case-section-top"><span>09</span><div className="case-section-label">RESPONSIVE DESIGN</div></div>
-          <div className="v-responsive-grid"><div className="v-responsive-copy"><h2>Designed to reflow, not merely shrink.</h2><p>The responsive implementation collapses multi-column layouts, simplifies navigation, stacks paired actions, moves forms to one column and adjusts spacing and type so important actions remain easy to reach.</p><div className="v-responsive-points"><span>GRID → STACK</span><span>DESKTOP NAV → MOBILE MENU</span><span>PAIRED CTAS → STACKED</span><span>FORMS → ONE COLUMN</span></div></div><div className="v-responsive-frame v-responsive-frame-real"><CaseStudyImage src={vidhinaadMobileShot} alt="VIDHINAAD mobile website screenshot showing the adapted navigation, hero and consultation actions" mode="portrait-scroll" className="v-mobile-shot" /></div></div>
-        </div>
-      </section>
-
-      <section className="case-section case-interactions" data-reveal>
-        <div className="container">
-          <div className="case-section-top"><span>10</span><div className="case-section-label">INTERACTION DESIGN</div></div>
-          <div className="v-interaction-grid">{['Mobile navigation open / close','Hover states + CTA transitions','Smooth anchor scrolling','Founding Partners anchor navigation','Framer Motion reveal transitions','Contact form loading / success / error'].map((item,i)=><div key={item}><span>{String(i+1).padStart(2,'0')}</span><strong>{item}</strong></div>)}</div>
-          <CaseStudyImage src={vidhinaadContactShot} alt="VIDHINAAD contact page showing consultation form and contact information" mode="scroll" className="v-contact-shot" />
-          <p className="v-interaction-note">Motion is used as a supporting layer for hierarchy, feedback and continuity rather than decoration alone.</p>
-        </div>
-      </section>
-
-      <section className="case-section case-components" data-reveal>
-        <div className="container">
-          <div className="case-section-top"><span>11</span><div className="case-section-label">DESIGN SYSTEM / COMPONENTIZATION</div></div>
-          <div className="v-component-grid">{['Navbar','Buttons','CTA blocks','Service components','Partner components','Contact components','Container / layout','Typography','Color tokens'].map((x,i)=><div key={x}><span>{String(i+1).padStart(2,'0')}</span><strong>{x}</strong></div>)}</div>
-          <p className="v-component-note">Repeated patterns were implemented as reusable components so the website behaves like one coherent product rather than a collection of unrelated pages.</p>
-        </div>
-      </section>
-
-      <section className="case-section case-production" data-reveal>
-        <div className="container">
-          <div className="case-section-top"><span>12</span><div className="case-section-label">FROM DESIGN TO PRODUCTION</div></div>
-          <div className="v-production-flow"><span>DESIGN THINKING</span><b>→</b><span>UI SYSTEM</span><b>→</b><span>RESPONSIVE IMPLEMENTATION</span><b>→</b><span>INTERACTION</span><b>→</b><span>CONTACT FLOW</span><b>→</b><span>LIVE DEPLOYMENT</span></div>
-          <div className="v-stack"><span>React 19</span><span>Vite</span><span>Tailwind CSS 4</span><span>React Router DOM 7</span><span>Framer Motion</span><span>Resend</span><span>Zod</span><span>Vercel</span></div>
-          <p className="v-production-note">I did not stop at static visual design. I translated the design into a working responsive product and connected the real enquiry flow to serverless email delivery.</p>
-        </div>
-      </section>
-
-      <section className="case-section case-outcome" data-reveal>
-        <div className="container case-text-grid">
-          <div className="case-section-top"><span>13</span><div className="case-section-label">OUTCOME</div></div>
-          <div className="v-outcome"><h2>A complete, live service experience.</h2><div className="v-outcome-list">{['Complete live responsive legal-practice website','Clear positioning and service discovery','Visible partner credibility','Multiple consultation entry points','Responsive mobile experience','Working enquiry form','Reusable component structure','Production deployment'].map((x,i)=><div key={x}><span>0{i+1}</span><strong>{x}</strong></div>)}</div><p>No conversion, analytics or enquiry uplift metrics are claimed because no measured before/after data is available.</p></div>
-        </div>
-      </section>
-
-      <section className="case-section case-reflection" data-reveal>
-        <div className="container">
-          <div className="case-section-top"><span>14</span><div className="case-section-label">REFLECTION</div></div>
-          <div className="v-reflection-grid"><div><h2>What I learned</h2>{['A service website is not only a visual exercise; hierarchy, navigation, CTA structure and contact flow have to work together.','Good UX can be framed around the sequence of user questions.','Consistency across typography, spacing, cards, CTA patterns and color makes a service website feel like one product.','Real browser implementation exposes constraints that are not visible in static compositions.','Responsive behavior needs to be designed intentionally.'].map((x,i)=><p key={x}><span>{String(i+1).padStart(2,'0')}</span>{x}</p>)}</div><div><h2>What I would improve in V2</h2>{['Analytics and event tracking','Usability testing around service discovery and enquiry','Accessibility review','Better SEO / structured content','Continued simplification of dense legal content on mobile'].map(x=><p key={x}>→ {x}</p>)}</div></div>
-        </div>
-      </section>
-
-      <section className="case-end container" data-reveal>
-        <div><div className="eyebrow"><span className="dot" /> LIVE PROJECT</div><h2>See VIDHINAAD in the browser.</h2></div>
-        <a className="button button-primary" href={project.live} target="_blank" rel="noreferrer">Open live website <span>↗</span></a>
-      </section>
-    </div>
-  );
-}
-
-
-function CrimenetCaseStudy({ project }) {
-  const workflow = [
-    'CASE',
-    'MULTI-SOURCE DATA',
-    'ENTITY EXTRACTION',
-    'IDENTITY RESOLUTION',
-    'NETWORK EXPLORATION',
-    'GEO + TIMELINE CONTEXT',
-    'PATTERN DETECTION',
-    'INVESTIGATIVE LEAD',
-    'EVIDENCE REVIEW',
-    'HUMAN VALIDATION',
-    'REPORT',
-    'INTEGRITY + AUDIT'
-  ];
-
-  const ia = [
-    ['Command Center', 'Case orientation'],
-    ['Data & AI', 'Source Ingestion · Entity Extraction · Historical Matching · Pattern Detection'],
-    ['Network Intelligence', 'Historical Record Flow · Pattern Review · GIS Connected Network · Investigation Replay'],
-    ['Entities', 'Entity context and relationship review'],
-    ['Geo Intelligence', 'Spatial context'],
-    ['Timeline', 'Temporal context'],
-    ['Investigative Leads', 'Reviewable lead reasoning'],
-    ['Reports', 'Traceable investigation output'],
-    ['Integrity', 'Integrity checks'],
-    ['Audit', 'Activity traceability']
-  ];
-
-  const decisions = [
-    ['01', 'Graph + Map + Timeline', 'Investigators need different analytical lenses for the same case.', 'Relationship, spatial and temporal reasoning are treated as complementary views rather than competing dashboards.'],
-    ['02', 'Evidence-backed investigative leads', 'A lead is difficult to challenge when it is reduced to a single score.', 'The lead experience exposes the reasoning and evidence needed for review.'],
-    ['03', 'Uncertainty safeguards', 'Entity matching can look more certain than the available evidence supports.', 'The experience keeps confirmed, potential and no-match outcomes distinct.'],
-    ['04', 'Persistent case / entity / lead context', 'Moving between modules can create orientation cost.', 'Case and active context remain visible while the investigator changes analytical lens.'],
-    ['05', 'Provenance + integrity', 'Analytical output needs a traceable basis.', 'Source context and integrity are treated as part of the product experience, not an afterthought.']
-  ];
-
-  const interactions = [
-    ['ENTITY SELECTION', 'Select an entity to shift the workspace into focused relationship context.', 'Keeps exploration contextual instead of forcing the investigator to rebuild the case mentally.'],
-    ['GRAPH EXPLORATION', 'Move through connected entities and relationship paths from the network view.', 'Supports non-linear investigation without losing the active case context.'],
-    ['LEAD REVIEW', 'Open a lead to inspect evidence, contradictions and missing context before validating it.', 'Turns an AI signal into a reviewable investigation task.'],
-    ['EVIDENCE EXPANSION', 'Expand supporting source detail when deeper verification is required.', 'Lets the interface stay scannable while preserving access to the underlying basis.']
-  ];
-
-  return (
-    <div className="case-study case-crimenet page-top">
-      <section className="case-hero container" data-reveal>
-        <div className="case-topline">
-          <span className="eyebrow"><span className="dot" /> PROJECT {project.number}</span>
-          <Link className="case-back" to="/work">← All work</Link>
-        </div>
-
-        <div className="case-title-wrap">
-          <div>
-            <span className="case-kicker">INVESTIGATION INTELLIGENCE</span>
-            <h1>CRIMENET AI</h1>
-            <p>An investigator-facing workspace that turns fragmented case data into connected, reviewable context across relationships, locations, timelines and evidence.</p>
-          </div>
-          <div className="case-facts">
-            <div><span>ROLE</span><strong>UI/UX Design</strong></div>
-            <div><span>PROJECT</span><strong>Smart India Hackathon 2026-oriented project</strong></div>
-            <div><span>TYPE</span><strong>High-fidelity interactive prototype</strong></div>
-            <div><span>FOCUS</span><strong>Information Architecture · Interaction Design · Complex Data Visualization · Explainable AI</strong></div>
-            <div><span>LINK</span><a href={project.live} target="_blank" rel="noreferrer">Open live product ↗</a></div>
-          </div>
-        </div>
-      </section>
-
-      <section className="case-image-wrap container" data-reveal>
-        <div className="case-image-ambient" />
-        <div className="case-image">
-          <CaseStudyImage src={crimenetCommandCenterShot} alt="CRIMENET AI Command Center showing the investigator workspace and case context" loading="eager" className="cr-command-center-shot" />
-          <div className="case-image-caption">
-            <span>02 / COMMAND CENTER</span>
-            <span>HIGH-FIDELITY PROTOTYPE</span>
-          </div>
-        </div>
-      </section>
-
-      <section className="v-section v-problem" data-reveal>
-        <div className="container">
-          <div className="v-section-head"><span>01</span><span>THE PROBLEM</span></div>
-          <div className="v-lead-grid">
-            <h2>Investigative intelligence is fragmented across sources.</h2>
-            <p>Crime-related intelligence can be spread across case records, communications, financial transactions, vehicles, locations and other sources. The challenge was to help investigators understand the relationships between these signals without turning the experience into an overwhelming wall of data.</p>
-          </div>
-          <div className="v-three-up">
-            {[
-              ['01', 'Fragmented context', 'Important relationships are difficult to discover when information lives in separate records and systems.'],
-              ['02', 'Cross-domain reasoning', 'Investigators need to reason across identity, relationships, location and time rather than follow a single linear record.'],
-              ['03', 'Too much data, too little context', 'A dashboard can expose hundreds of signals without actually helping an investigator understand what matters.']
-            ].map(([n,t,b]) => (
-              <article className="v-problem-block" key={n}>
-                <span>{n}</span><h3>{t}</h3><p>{b}</p>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="v-section v-audience" data-reveal>
-        <div className="container">
-          <div className="v-section-head"><span>02</span><span>WHO IS IT FOR?</span></div>
-          <div className="v-audience-grid">
-            <div>
-              <span className="v-mini-label">PRIMARY USER</span>
-              <h2>Designed for investigators, not passive dashboard users.</h2>
-              <div className="v-user-tag">Investigator / Intelligence Analyst</div>
-            </div>
-            <div className="v-task-chain">
-              {['Open a case', 'Understand entities', 'Discover relationships', 'Identify patterns', 'Review leads', 'Inspect evidence', 'Decide what deserves further investigation'].map((x,i) => (
-                <div key={x}><span>{String(i+1).padStart(2,'0')}</span><strong>{x}</strong></div>
-              ))}
-            </div>
-          </div>
-          <div className="v-questions">
-            {['Who is connected?', 'Where did it happen?', 'When did it happen?', 'Why does this matter?', 'What evidence supports it?'].map(q => <span key={q}>{q}</span>)}
-          </div>
-        </div>
-      </section>
-
-      <section className="v-section v-goals" data-reveal>
-        <div className="container">
-          <div className="v-section-head"><span>03</span><span>DESIGN GOALS</span></div>
-          <div className="v-goals-grid">
-            {[
-              ['01', 'Unify context', 'Bring fragmented investigative information into one workspace.'],
-              ['02', 'Make relationships understandable', 'Help investigators explore entities, relationships, locations, timelines and patterns without losing context.'],
-              ['03', 'Make AI reviewable', 'Present AI-assisted leads as explainable decision support rather than opaque scores.']
-            ].map(([n,t,b]) => <article key={n}><span>{n}</span><h3>{t}</h3><p>{b}</p></article>)}
-          </div>
-          <div className="v-guardrail"><span>GUARDRAIL</span><p>The system assists with analysis; it does not determine guilt, culpability or final investigative action.</p></div>
-        </div>
-      </section>
-
-      <section className="v-section v-workflow" data-reveal>
-        <div className="container">
-          <div className="v-section-head"><span>04</span><span>THE INVESTIGATION WORKFLOW</span></div>
-          <div className="v-lead-grid">
-            <h2>From fragmented signals to traceable investigation support.</h2>
-            <p>I designed the workflow around the way an investigation progresses: establish context first, explore relationships and signals next, then move into evidence-backed review before any human decision is made.</p>
-          </div>
-          <div className="v-workflow-rail">
-            {workflow.map((step,i) => (
-              <div className="v-workflow-step" key={step}><span>{String(i+1).padStart(2,'0')}</span><strong>{step}</strong>{i < workflow.length-1 && <i>↓</i>}</div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="v-section v-ia" data-reveal>
-        <div className="container">
-          <div className="v-section-head"><span>05</span><span>INFORMATION ARCHITECTURE</span></div>
-          <div className="v-lead-grid">
-            <h2>One investigation workspace, multiple analytical lenses.</h2>
-            <p>The architecture follows the investigator's mental workflow rather than mirroring an internal data structure. Analytical modules remain one click away through persistent navigation, while case, entity and lead context stays visible across the workspace.</p>
-          </div>
-          <div className="v-ia-diagram">
-            <div className="v-ia-root">CRIMENET AI</div>
-            <div className="v-ia-branch">
-              {ia.map(([title,body],i) => (
-                <div className={`v-ia-node ${i === 0 ? 'primary' : ''}`} key={title}>
-                  <strong>{title}</strong><small>{body}</small>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="v-section v-lenses" data-reveal>
-        <div className="container">
-          <div className="v-section-head"><span>06</span><span>DESIGNING FOR COMPLEX DATA</span></div>
-          <div className="v-lead-grid">
-            <h2>One investigation needs more than one view.</h2>
-            <p>No single visualization explains an investigation completely. Combining relationship, geographic and temporal context allows the investigator to understand the same case from three complementary perspectives.</p>
-          </div>
-          <div className="v-lens-grid">
-            <article className="v-lens">
-              <CaseStudyImage src={crimenetNetworkAnalysisShot} alt="CRIMENET AI network-analysis screen showing connected entities and relationship paths" className="cr-lens-shot" />
-              <span>01 / GRAPH</span><h3>Who is connected?</h3><p>Shows entities and relationship paths.</p>
-            </article>
-            <article className="v-lens">
-              <CaseStudyImage src={crimenetMapTimelineShot} alt="CRIMENET AI geographic and temporal analysis screen showing map context alongside case activity" className="cr-lens-shot" />
-              <span>02 / MAP</span><h3>Where did it happen?</h3><p>Shows spatial overlap, shared locations and movement context.</p>
-            </article>
-            <article className="v-lens">
-              <div className="v-lens-visual v-timeline"><i/><i/><i/><i/><span/><span/><span/></div>
-              <span>03 / TIMELINE</span><h3>When did it happen?</h3><p>Shows chronology, sequences, bursts and temporal overlap.</p>
-            </article>
-          </div>
-          <div className="v-artifact-note"><span>VIEW LENSES</span><p>The supplied prototype screenshots show network exploration and geographic / temporal context as real interface views. The timeline diagram remains a conceptual aid to explain the separate question it answers.</p></div>
-        </div>
-      </section>
-
-      <section className="v-section v-uncertainty" data-reveal>
-        <div className="container">
-          <div className="v-section-head"><span>07</span><span>DESIGNING FOR UNCERTAINTY</span></div>
-          <div className="v-feature-grid">
-            <div>
-              <h2>Uncertainty should be visible, not hidden.</h2>
-              <p>An apparent match is not automatically a confirmed identity. The experience keeps uncertain matches separate and gives the investigator enough context to review the relationship before accepting it.</p>
-              <div className="v-resolution-flow"><span>AI suggests</span><b>→</b><strong>Investigator verifies</strong></div>
-            </div>
-            <div className="v-match-ui">
-              <div className="v-match-head">ENTITY RESOLUTION</div>
-              <div className="v-match-row active"><span>●</span><strong>Confirmed Match</strong><small>Reviewable identity context</small></div>
-              <div className="v-match-row"><span>○</span><strong>Potential Match</strong><small>Requires investigator review</small></div>
-              <div className="v-match-row"><span>×</span><strong>No Match</strong><small>Keep identities separate</small></div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="v-section v-xai" data-reveal>
-        <div className="container">
-          <div className="v-section-head"><span>08</span><span>MAKING AI EXPLAINABLE</span></div>
-          <div className="v-xai-intro">
-            <span className="v-mini-label">CORE UX DECISION</span>
-            <h2>A lead is only useful when an investigator can understand why it exists.</h2>
-            <p>Instead of presenting an opaque AI score, I designed the lead as a review task. The investigator can inspect the reasoning, challenge the evidence, understand uncertainty and decide whether the lead deserves further investigation.</p>
-          </div>
-          <div className="v-xai-board">
-            <div className="v-xai-product-real"><CaseStudyImage src={crimenetLeadValidationShot} alt="CRIMENET AI investigative lead validation screen with evidence context and review controls" className="cr-lead-validation-shot" /></div>
-            <div className="v-callouts">
-              {['Lead', 'Relationship path', 'Supporting evidence', 'Contradicting evidence', 'Missing evidence', 'Provenance', 'Temporal / geographic context', 'Robustness'].map((x,i) => <div key={x}><span>{String(i+1).padStart(2,'0')}</span><strong>{x}</strong></div>)}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="v-section v-human" data-reveal>
-        <div className="container">
-          <div className="v-section-head"><span>09</span><span>KEEPING HUMANS IN THE LOOP</span></div>
-          <div className="v-human-grid">
-            <h2>AI assists the investigation. It doesn't replace the investigator.</h2>
-            <div className="v-human-flow">
-              {['AI SIGNAL', 'INVESTIGATOR REVIEWS', 'EVIDENCE + CONTRADICTIONS', 'HUMAN VALIDATION', 'INVESTIGATIVE ACTION'].map((x,i) => <div key={x}><span>{String(i+1).padStart(2,'0')}</span><strong>{x}</strong>{i<4 && <b>↓</b>}</div>)}
-            </div>
-          </div>
-          <p className="v-human-copy">The interface deliberately treats AI output as decision support. Uncertain identities remain reviewable, evidence remains inspectable, and the final investigative judgment remains with the human investigator.</p>
-        </div>
-      </section>
-
-      <section className="v-section v-iteration" data-reveal>
-        <div className="container">
-          <div className="v-section-head"><span>10</span><span>DESIGN ITERATION</span></div>
-          <div className="v-lead-grid">
-            <h2>From visualizing relationships to making them defensible.</h2>
-            <p>The concept evolved from primarily visualizing relationships toward making those relationships defensible. The biggest refinement was not adding more data, but adding the context needed to challenge an AI-generated recommendation.</p>
-          </div>
-          <div className="v-evolution">
-            <article><span>EARLIER DIRECTION</span><h3>Visualize relationships</h3><p>Primarily focused on making interconnected entities and signals discoverable.</p></article>
-            <div className="v-evolution-arrow">→</div>
-            <article><span>REFINED DIRECTION</span><h3>Make relationships defensible</h3><p>Added explainable lead reasoning, supporting / contradicting / missing evidence, entity-resolution uncertainty, source provenance, integrity and human validation.</p></article>
-          </div>
-          <div className="v-artifact-note"><span>ARTIFACT NOTE</span><p>No saved early wireframes or before/after screens were present in the supplied project files, so this section documents the design evolution without fabricating artifacts.</p></div>
-        </div>
-      </section>
-
-      <section className="v-section v-walkthrough" data-reveal>
-        <div className="container">
-          <div className="v-section-head"><span>11</span><span>FINAL PRODUCT WALKTHROUGH</span></div>
-          <div className="v-walk-intro"><h2>One investigation, carried through multiple analytical surfaces.</h2><p>The key screens are shown alongside the design decisions they support above. This final view focuses on investigation replay: reviewing connected evidence in context rather than treating a lead as a standalone conclusion.</p></div>
-
-          <article className="v-screen v-screen-large v-replay-screen">
-            <div className="v-screen-copy"><span>FINAL WALKTHROUGH / INVESTIGATION REPLAY</span><h3>Return to the evidence and review it in context.</h3><p>The replay view brings network and geographic context into one review surface. It represents a prototype interaction for examining accumulated context, not a claim of production investigation or verified real-world outcomes.</p></div>
-            <div className="v-screen-image"><CaseStudyImage src={crimenetInvestigationReplayShot} alt="CRIMENET AI investigation replay screen showing connected graph and map context in a review view" mode="scroll" className="cr-investigation-replay-shot" /></div>
-          </article>
-        </div>
-      </section>
-
-      <section className="v-section v-interactions" data-reveal>
-        <div className="container">
-          <div className="v-section-head"><span>12</span><span>INTERACTION DESIGN</span></div>
-          <div className="v-lead-grid"><h2>Complex workflows need equally clear interaction patterns.</h2><p>The interaction model is deliberately focused on a small number of high-value actions rather than decorative micro-interactions.</p></div>
-          <div className="v-interaction-list">
-            {interactions.map(([name,what,why],i) => <article key={name}><span>{String(i+1).padStart(2,'0')}</span><div><strong>{name}</strong><p>{what}</p></div><div><small>WHY IT MATTERS</small><p>{why}</p></div></article>)}
-          </div>
-        </div>
-      </section>
-
-      <section className="v-section v-system" data-reveal>
-        <div className="container">
-          <div className="v-section-head"><span>13</span><span>VISUAL / UI SYSTEM</span></div>
-          <div className="v-system-head"><h2>Consistency becomes an interaction aid when the interface is this dense.</h2><p>The product uses a compact visual language across navigation, panels, data states and review surfaces so the investigator can focus on the evidence rather than relearning the interface.</p></div>
-          <div className="v-system-board">
-            <div><span>TYPOGRAPHY</span><strong>Dense labels + clear hierarchy</strong><em>Command Center</em></div>
-            <div><span>BUTTONS</span><button>Explore network</button><button className="secondary">New case</button></div>
-            <div><span>BADGES</span><b className="badge">ONGOING</b><b className="badge blue">7 LEADS</b></div>
-            <div><span>ENTITY INDICATORS</span><i className="entity-dot"/> <strong>Active entity</strong></div>
-            <div><span>TABLES / PANELS</span><div className="mini-table"><i/><i/><i/></div></div>
-            <div><span>LEAD STATES</span><b className="state">REVIEW</b><b className="state muted">UNRESOLVED</b></div>
-          </div>
-        </div>
-      </section>
-
-      <section className="v-section v-outcome" data-reveal>
-        <div className="container">
-          <div className="v-section-head"><span>14</span><span>OUTCOME</span></div>
-          <div className="v-outcome-grid">
-            <h2>A connected investigation workspace instead of a collection of dashboards.</h2>
-            <div><p>CRIMENET AI resulted in a high-fidelity interactive investigation-support prototype that connects multi-source case context, entity exploration, relationship analysis, geographic and temporal views, evidence-backed leads, reporting, integrity verification and auditability within one workflow.</p><p className="v-limitation"><strong>LIMITATION</strong>The prototype uses synthetic data and a controlled demonstration model. No real-world policing outcome, usability metric or production deployment claim is being made.</p></div>
-          </div>
-        </div>
-      </section>
-
-      <section className="v-section v-reflection" data-reveal>
-        <div className="container">
-          <div className="v-section-head"><span>15</span><span>REFLECTION</span></div>
-          <div className="v-reflection-grid">
-            <div><span>WHAT I LEARNED</span><h2>Designing complex investigative software is less about fitting more data on screen and more about controlling cognitive load, preserving context and making analytical reasoning visible.</h2></div>
-            <div><span>WHAT I WOULD IMPROVE IN V2</span><p>I would validate the information architecture and investigative lead workflow with real domain stakeholders, test search and filtering with realistic tasks, improve accessibility and keyboard navigation, and replace the controlled demonstration model with secure production-grade services only after the UX has been validated.</p></div>
-          </div>
-        </div>
-      </section>
-
-      <section className="case-end container" data-reveal>
-        <div><div className="eyebrow"><span className="dot" /> LIVE PROTOTYPE</div><h2>Explore CRIMENET AI in the browser.</h2></div>
-        <div className="v-final-actions">
-          <a className="button button-primary" href={project.live} target="_blank" rel="noreferrer">Explore the prototype <span>↗</span></a>
-          <Link className="button button-secondary" to="/work/trak-twin">Next case study <span>→</span></Link>
-        </div>
-      </section>
-    </div>
-  );
-}
-
-function TrakTwinCaseStudy({ project }) {
-  useReveal();
-
-  const goals = [
-    ['01', 'Relevant compatibility', 'Match people using travel-specific signals rather than generic popularity.'],
-    ['02', 'Trust before commitment', 'Give users enough context to evaluate a companion before shared planning.'],
-    ['03', 'User autonomy', 'Let people control what they share, who they contact and when they commit.'],
-  ];
-
-  const journey = [
-    ['01', 'DISCOVER', 'Explore destinations and understand the product.'],
-    ['02', 'PERSONALISE', 'Provide destination, language, travel style, budget and interests.'],
-    ['03', 'MATCH', 'Review potential companions and understand compatibility.'],
-    ['04', 'CONNECT', 'Start a conversation before committing.'],
-    ['05', 'PLAN TOGETHER', 'Coordinate a shared itinerary and trip details.'],
-    ['06', 'TRAVEL SAFELY', 'Keep emergency contacts, location sharing, SOS and support accessible.'],
-    ['07', 'REFLECT', 'Submit post-trip feedback.'],
-  ];
-
-  const publicIA = ['Discover', 'How it works', 'Community', 'Safety', 'Blog'];
-  const appIA = ['Overview', 'Matches', 'Trips', 'Messages', 'Safety', 'Settings'];
-  const matchSignals = ['Destination', 'Trip context', 'Location', 'Travel style', 'Languages', 'Shared interests', 'Profile information'];
-  const interactions = [
-    ['01', 'Match card → profile detail', 'Move from scan-level compatibility to the fuller context needed for a decision.'],
-    ['02', 'Match → conversation', 'Create a low-commitment bridge between finding a person and planning a trip.'],
-    ['03', 'Conversation → shared planning', 'Turn a promising connection into an editable, collaborative travel plan.'],
-    ['04', 'Shared trip → safety tools', 'Keep safety actions available at the point where travel risk becomes more relevant.'],
-    ['05', 'Trip completion → feedback', 'Close the journey with reflection rather than ending at the itinerary.'],
-  ];
-
-  return (
-    <div className="case-study page-top case-cyan case-trak-twin">
-      <section className="case-hero container" data-reveal>
-        <div className="case-topline">
-          <span className="eyebrow"><span className="dot" /> PROJECT 03 · PERSONAL / CONCEPT PROJECT</span>
-          <Link className="case-back" to="/work">← All work</Link>
-        </div>
-        <div className="case-title-wrap">
-          <div>
-            <span className="case-kicker">TRAVEL PRODUCT</span>
-            <h1>TRAK TWIN</h1>
-            <p>A product experience that helps solo travellers move from destination discovery to compatibility, trust, shared planning and safer travel.</p>
-          </div>
-          <div className="case-facts">
-            <div><span>ROLE</span><strong>UI/UX Design</strong></div>
-            <div><span>PROJECT</span><strong>Personal / Concept UI/UX Project</strong></div>
-            <div><span>TYPE</span><strong>High-fidelity interactive prototype</strong></div>
-            <div><span>FOCUS</span><strong>IA · Interaction · Matching · Safety</strong></div>
-            <div><span>LINK</span><a href={project.live} target="_blank" rel="noreferrer">Open live product ↗</a></div>
-          </div>
-        </div>
-      </section>
-
-      <section className="case-image-wrap container" data-reveal>
-        <div className="case-image-ambient" />
-        <div className="case-image">
-          <CaseStudyImage src={trakTwinHomepageShot} alt="TRAK TWIN homepage showing destination discovery and the travel-companion proposition" loading="eager" className="tt-homepage-shot" />
-          <div className="case-image-caption"><span>FINAL INTERFACE / HOMEPAGE</span><span>TRAK-TWIN.VERCEL.APP</span></div>
-        </div>
-      </section>
-
-      <section className="tt-section" data-reveal>
-        <div className="container">
-          <div className="tt-section-head"><span>01</span><div>THE PROBLEM</div></div>
-          <div className="tt-lead-grid">
-            <h2>Solo travel offers freedom, but finding the right companion is uncertain.</h2>
-            <div><p>Solo travellers may want companionship for part of a journey but struggle to find someone whose destination, pace, interests, budget, language and expectations align.</p><p>TRAK TWIN brings matching, conversation, planning and safety into one continuous journey.</p></div>
-          </div>
-          <div className="tt-three-up">
-            {[
-              ['01','COMPATIBILITY','A shared interest does not necessarily mean a good travel fit. Pace, budget, planning style and social preferences can still diverge.'],
-              ['02','TRUST','Travelling with a stranger requires more confidence than a normal online social interaction.'],
-              ['03','COMMITMENT','Users should be able to explore a match and build trust before committing to a shared trip.']
-            ].map(([n,t,b]) => <article key={n}><span>{n}</span><h3>{t}</h3><p>{b}</p></article>)}
-          </div>
-        </div>
-      </section>
-
-      <section className="tt-section" data-reveal>
-        <div className="container">
-          <div className="tt-section-head"><span>02</span><div>WHO IS IT FOR?</div></div>
-          <div className="tt-audience-grid">
-            <div><span className="tt-mini-label">PRIMARY USER</span><h2>Designed for solo travellers looking for the right kind of company.</h2><p>Someone seeking a compatible companion for all or part of a trip, while retaining control over when and how the relationship develops.</p></div>
-            <div className="tt-question-board">
-              <span className="tt-mini-label">BEFORE CHOOSING SOMEONE</span>
-              {['Destination','Trip timing / intent','Travel style','Budget','Languages','Interests','Profile context','Compatibility reasons'].map((x,i)=><div key={x}><b>{String(i+1).padStart(2,'0')}</b><strong>{x}</strong></div>)}
-            </div>
-          </div>
-          <div className="tt-goal-strip"><span>USER PATH</span><strong>Choose a destination → create a travel profile → review compatible people → understand why they match → start a conversation → plan together → stay safe</strong></div>
-        </div>
-      </section>
-
-      <section className="tt-section tt-goals" data-reveal>
-        <div className="container">
-          <div className="tt-section-head"><span>03</span><div>DESIGN GOALS</div></div>
-          <div className="tt-goal-grid">{goals.map(([n,t,b])=><article key={n}><span>{n}</span><h3>{t}</h3><p>{b}</p></article>)}</div>
-          <div className="tt-guardrail"><span>PRODUCT GUARDRAIL</span><strong>The system assists the decision without forcing users to accept matches, share unnecessary information, share location or commit before they are comfortable.</strong></div>
-        </div>
-      </section>
-
-      <section className="tt-section" data-reveal>
-        <div className="container">
-          <div className="tt-section-head"><span>04</span><div>THE CORE JOURNEY</div></div>
-          <div className="tt-journey-rail">{journey.map(([n,t,b],i)=><div className="tt-journey-step" key={n}><span>{n}</span><strong>{t}</strong><p>{b}</p>{i<journey.length-1 && <i>↓</i>}</div>)}</div>
-          <div className="tt-concept-flow"><span>DISCOVER</span><b>→</b><span>COMPATIBILITY</span><b>→</b><span>TRUST</span><b>→</b><span>COORDINATION</span><b>→</b><span>SAFETY</span><b>→</b><span>REFLECTION</span></div>
-          <p className="tt-section-note">Matching is not the end of the product experience. The design treats compatibility, trust, coordination and safety as connected stages of the same travel journey.</p>
-        </div>
-      </section>
-
-      <section className="tt-section tt-ia" data-reveal>
-        <div className="container">
-          <div className="tt-section-head"><span>05</span><div>INFORMATION ARCHITECTURE</div></div>
-          <div className="tt-ia-intro"><h2>Two layers, two user intents.</h2><p>The public experience answers pre-commitment questions; the authenticated experience focuses on operational tasks once a traveller has an active profile.</p></div>
-          <div className="tt-ia-map">
-            <div className="tt-ia-layer"><div className="tt-ia-label">PUBLIC EXPERIENCE</div><div className="tt-ia-nodes">{publicIA.map(x=><span key={x}>{x}</span>)}</div><p>“What is this?” · “How does it work?” · “Can I trust it?” · “What do other travellers experience?”</p></div>
-            <div className="tt-ia-bridge">↓</div>
-            <div className="tt-ia-layer dark"><div className="tt-ia-label">AUTHENTICATED EXPERIENCE</div><div className="tt-ia-nodes">{appIA.map(x=><span key={x}>{x}</span>)}</div><p>Operational tasks after the user has an active travel profile: matches, trips, messages, safety and settings.</p></div>
-          </div>
-        </div>
-      </section>
-
-      <section className="tt-section tt-match" data-reveal>
-        <div className="container">
-          <div className="tt-section-head"><span>06</span><div>DESIGNING THE MATCH</div></div>
-          <div className="tt-match-grid">
-            <div><h2>A compatibility score is useful only when users understand why it exists.</h2><p>A percentage provides a fast comparison signal when scanning potential companions, but a percentage alone feels arbitrary. The interface therefore pairs the score with human-readable reasons.</p></div>
-            <div className="tt-match-model"><div className="tt-score">96% <small>COMPATIBLE</small></div><div className="tt-match-reasons">{['Shared destination','Similar travel style','Language fit','Shared interests'].map(x=><span key={x}>✓ {x}</span>)}</div></div>
-          </div>
-          <div className="tt-signal-board"><span className="tt-mini-label">MATCH CONTEXT</span>{matchSignals.map(x=><div key={x}><strong>{x}</strong><span>used as contextual evidence</span></div>)}</div>
-          <CaseStudyImage src={trakTwinMatchResultsShot} alt="TRAK TWIN match-results interface showing potential travel companions and compatibility context" className="tt-match-results-shot" />
-          <div className="tt-principle"><span>DESIGN PRINCIPLE</span><strong>EXPLAIN THE MATCH. <em>DON’T JUST SCORE IT.</em></strong><p>The current frontend represents AI-assisted matching as a product flow; the percentage is not presented as a validated real-world AI model.</p></div>
-        </div>
-      </section>
-
-      <section className="tt-section" data-reveal>
-        <div className="container">
-          <div className="tt-section-head"><span>07</span><div>PROGRESSIVE ONBOARDING</div></div>
-          <div className="tt-onboard-grid">
-            <div><h2>Profile creation should not feel like a form.</h2><p>The profile experience is divided into stages so the traveller is not confronted with one long block of inputs. Each stage collects signals that later support matching.</p></div>
-            <div className="tt-steps-visual">
-              {[['01','BASIC PROFILE / DESTINATION'],['02','LANGUAGES / TRAVEL STYLE'],['03','BUDGET / INTERESTS / PREFERENCES']].map(([n,t])=><div key={n}><span>{n}</span><strong>{t}</strong><i>→</i></div>)}
-            </div>
-          </div>
-          <CaseStudyImage src={trakTwinOnboardingShot} alt="TRAK TWIN onboarding form collecting basic travel and companion preferences" className="tt-onboarding-shot" />
-          <div className="tt-behaviour-row"><span>VISIBLE PROGRESS</span><span>LIMITED REQUESTED SIGNALS</span><span>EDITABLE INPUTS</span><span>SAVE / EXIT</span><span>PRIVACY REASSURANCE</span></div>
-        </div>
-      </section>
-
-      <section className="tt-section tt-trust" data-reveal>
-        <div className="container">
-          <div className="tt-section-head"><span>08</span><div>TRUST BEFORE COMMITMENT</div></div>
-          <div className="tt-trust-head"><h2>The match is only the beginning.</h2><p>The product intentionally places conversation before shared planning. Users can evaluate compatibility and comfort before becoming committed to a shared itinerary.</p></div>
-          <div className="tt-trust-flow">{['MATCH','VIEW PROFILE','UNDERSTAND COMPATIBILITY','START CONVERSATION','BUILD TRUST','PLAN TOGETHER'].map((x,i)=><div key={x}><span>{String(i+1).padStart(2,'0')}</span><strong>{x}</strong>{i<5 && <i>→</i>}</div>)}</div>
-          <CaseStudyImage src={trakTwinMatchProfileShot} alt="TRAK TWIN companion profile showing travel preferences and profile context" className="tt-match-profile-shot" />
-          <div className="tt-evidence-note"><span>UI EVIDENCE</span><strong>Match → profile → conversation → shared planning</strong><p>The profile screen gives travellers a fuller view of a potential companion before moving toward conversation or shared planning.</p></div>
-        </div>
-      </section>
-
-      <section className="tt-section tt-safety" data-reveal>
-        <div className="container">
-          <div className="tt-section-head"><span>09</span><div>SAFETY AS A PERSISTENT LAYER</div></div>
-          <div className="tt-safety-grid"><div><h2>Safety belongs inside the journey, not behind a support page.</h2><p>The risk context begins during matching, planning and travel, so safety remains accessible from the dashboard / trip experience rather than being isolated in a separate destination.</p></div><div className="tt-safety-stack">{['Emergency Contacts','Location Sharing','SOS','Reporting / Support','Privacy Controls','Verification cues'].map(x=><div key={x}><span>+</span><strong>{x}</strong><small>Prototype concept</small></div>)}</div></div>
-          <CaseStudyImage src={trakTwinSafetyShot} alt="TRAK TWIN safety centre prototype showing safety and travel-support content" mode="scroll" className="tt-safety-shot" />
-          <div className="tt-safety-principles"><span>SAFETY</span><b>+</b><span>PRIVACY</span><b>+</b><span>USER CONTROL</span></div>
-          <p className="tt-disclaimer">These are prototype concepts. The case study does not claim integration with real emergency services or real-time location.</p>
-        </div>
-      </section>
-
-      <section className="tt-section tt-final-product" data-reveal>
-        <div className="container">
-          <div className="tt-section-head"><span>10</span><div>FINAL PRODUCT</div></div>
-          <div className="tt-walk-intro"><h2>A connected journey from discovery to reflection.</h2><p>The product screens are placed beside the relevant matching, onboarding, trust and safety decisions above. This section follows the remaining documented journey without duplicating screenshots or implying that the missing shared-trip capture was supplied.</p></div>
-          <div className="tt-screen-index">
-            {[
-              ['02','ONBOARDING','Three-stage profile creation for destination, travel style, languages, budget and interests.'],
-              ['03','MATCH RESULTS','Compatibility cards expose the comparison signal and the context behind it.'],
-              ['04','MATCH DETAIL / PROFILE','A deeper view for trust, context and compatibility evaluation.'],
-              ['05','DASHBOARD','Operational hub for Matches, Trips, Messages, Safety and Settings.'],
-              ['06','SHARED TRIP','Collaborative itinerary and planning interaction.'],
-              ['07','SAFETY CENTER','Emergency and privacy controls kept close to the travel journey.'],
-              ['08','FEEDBACK','Post-trip reflection closes the journey.']
-            ].map(([n,t,d])=><article key={n}><span>{n}</span><div><strong>{t}</strong><p>{d}</p></div></article>)}
-          </div>
-        </div>
-      </section>
-
-      <section className="tt-section" data-reveal>
-        <div className="container">
-          <div className="tt-section-head"><span>11</span><div>INTERACTION DESIGN</div></div>
-          <div className="tt-interactions">{interactions.map(([n,t,b])=><article key={n}><span>{n}</span><div><h3>{t}</h3><p>{b}</p></div></article>)}</div>
-          <div className="tt-secondary-interactions"><span>EDITABLE ONBOARDING</span><span>MATCH ACTIONS</span><span>DASHBOARD TABS</span><span>ITINERARY INTERACTION</span><span>SAFETY ACTIONS</span></div>
-        </div>
-      </section>
-
-      <section className="tt-section tt-system" data-reveal>
-        <div className="container">
-          <div className="tt-section-head"><span>12</span><div>VISUAL SYSTEM</div></div>
-          <div className="tt-system-head"><h2>Consistency matters when the product crosses discovery, matching, planning and safety.</h2><p>The visual system keeps the product recognisable across its different states without introducing a separate case-study identity.</p></div>
-          <div className="tt-system-board">
-            <div><span>TYPE</span><strong>Large editorial headlines + clear UI labels</strong></div>
-            <div><span>COLOR</span><strong>Teal / cyan accent against restrained light surfaces</strong></div>
-            <div><span>BUTTONS</span><strong>Primary actions with strong hierarchy</strong></div>
-            <div><span>MATCH CARDS</span><strong>Compatibility + contextual reasons</strong></div>
-            <div><span>BADGES</span><strong>Status and fit signals</strong></div>
-            <div><span>NAVIGATION</span><strong>Public discovery + authenticated task model</strong></div>
-            <div><span>TRIP CARDS</span><strong>Destination + shared-plan context</strong></div>
-            <div><span>SAFETY</span><strong>High-priority actions kept visible</strong></div>
-            <div><span>CTA PATTERNS</span><strong>Clear next-step actions across stages</strong></div>
-          </div>
-        </div>
-      </section>
-
-      <section className="tt-section tt-outcome" data-reveal>
-        <div className="container">
-          <div className="tt-section-head"><span>13</span><div>OUTCOME</div></div>
-          <div className="tt-outcome-grid"><h2>A travel-companion experience built around compatibility, trust and control.</h2><div><p>TRAK TWIN resulted in a high-fidelity interactive prototype that connects destination discovery, profile personalisation, companion matching, conversation, shared trip planning, safety and post-trip reflection into one continuous experience.</p><p className="tt-limit">The current version is a frontend prototype. Authentication, live messaging, AI inference, bookings, maps, payments, notifications and real-time location remain future integrations.</p></div></div>
-        </div>
-      </section>
-
-      <section className="tt-section tt-reflection" data-reveal>
-        <div className="container">
-          <div className="tt-section-head"><span>14</span><div>REFLECTION</div></div>
-          <div className="tt-reflection-grid"><div><span>WHAT I LEARNED</span><h2>Matching alone is not the product. Trust and coordination are part of the same UX.</h2><p>Compatibility needs context. Trust must be designed before commitment. Onboarding has to balance personalisation with effort. Safety should remain accessible during travel, and user autonomy must remain intact throughout the journey.</p></div><div><span>WHAT I WOULD IMPROVE IN V2</span><ul><li>Validate the matching model with real travellers.</li><li>Test onboarding burden.</li><li>Test what information users need on match cards.</li><li>Test trust and safety expectations.</li><li>Validate shared-planning behaviour.</li><li>Connect real services only after UX validation.</li></ul></div></div>
-        </div>
-      </section>
-
-      <section className="tt-section tt-cta" data-reveal>
-        <div className="container"><div className="tt-cta-inner"><div><span className="eyebrow"><span className="dot" /> NEXT</span><h2>Explore the prototype, then see how the next product problem was approached.</h2></div><div className="tt-cta-actions"><a className="button button-primary" href={project.live} target="_blank" rel="noreferrer">Explore the prototype <span>↗</span></a><Link className="button button-secondary" to="/work/vidhinaad">Next case study <span>→</span></Link></div></div></div>
-      </section>
-    </div>
-  );
-}
-
-function DecisionRow({ index, title, body }) {
-  const [open, setOpen] = React.useState(false);
-  return (
-    <button className={`decision-row ${open ? 'open' : ''}`} onClick={() => setOpen(v => !v)}>
-      <span className="decision-index">{String(index).padStart(2, '0')}</span>
-      <span className="decision-title">{title}</span>
-      <span className="decision-toggle">{open ? '−' : '+'}</span>
-      <span className="decision-body">{body}</span>
-    </button>
-  );
-}
-
-function CaseSection({ title, index, children }) {
-  return (
-    <section className="case-section case-text-section" data-reveal>
-      <div className="container case-text-grid">
-        <div className="case-section-top">
-          <span>{index}</span>
-          <div className="case-section-label">{title.toUpperCase()}</div>
-        </div>
-        <div className="case-section-body">{children}</div>
-      </div>
-    </section>
   );
 }
 
@@ -2480,7 +1290,7 @@ function About() {
         <div className="story-lead">Good interfaces make the next step feel natural.</div>
         <div className="story-body">
           <p>I care about making information understandable before making it decorative. That usually starts with structure: what belongs together, what deserves attention, and what the user needs next.</p>
-          <p>My frontend background adds an implementation-aware perspective. I think about components, responsive behaviour and the practical details that make a design survive beyond the static screen.</p>
+          <p>My computer science background helps me connect design decisions to implementation. Working on a legal-service website taught me to balance content, trust and responsive layouts; my drawing practice has also shaped my attention to composition, detail and visual rhythm.</p>
         </div>
       </div>
 
@@ -2519,6 +1329,11 @@ function About() {
 }
 function Contact() {
   useReveal();
+  const [copyStatus, setCopyStatus] = React.useState('');
+  const copyEmail = async () => {
+    try { await navigator.clipboard.writeText('lakshaypareek1805@gmail.com'); setCopyStatus('Email copied.'); }
+    catch { setCopyStatus('Copy is unavailable. Select the email address above or use the email link.'); }
+  };
 
   return (
     <div className="page container page-top contact-page">
@@ -2538,7 +1353,7 @@ function Contact() {
           </div>
           <img
             className="contact-character"
-            src="/src/assets/download.png"
+            src={contactCharacter}
             alt="Illustration of Lakshay working on a laptop"
           />
           <div className="contact-visual-tag">LET’S TALK ↗</div>
@@ -2582,6 +1397,7 @@ function Contact() {
           </a>
         </div>
 
+        <div className="contact-extra-actions"><button className="button button-outline" type="button" onClick={copyEmail}>Copy email</button><a className="button button-primary" href={resumePdf} target="_blank" rel="noopener noreferrer">View resume ↗</a><span role="status">{copyStatus}</span></div>
         <div className="contact-note">
           <div>
             <span>BASED IN</span>
@@ -2601,17 +1417,16 @@ function App() {
   return (
     <BrowserRouter>
       <Layout>
-        <Routes>
+        <React.Suspense fallback={<div className="container page-top" role="status">Loading case study…</div>}><Routes>
           <Route path="/" element={<Home />} />
           <Route path="/work" element={<Work />} />
-          <Route path="/work/vidhinaad" element={<ProjectPage project={projects.vidhinaad} />} />
-          <Route path="/work/crimenet" element={<ProjectPage project={projects.crimenet} />} />
-          <Route path="/work/trak-twin" element={<ProjectPage project={projects.trakTwin} />} />
-          <Route path="/work/artist-portfolio" element={<ProjectPage project={artistPortfolio} />} />
+          <Route path="/work/vidhinaad" element={<ProjectPage key={projects.vidhinaad.slug} project={projects.vidhinaad} />} />
+          <Route path="/work/crimenet" element={<ProjectPage key={projects.crimenet.slug} project={projects.crimenet} />} />
+          <Route path="/work/trak-twin" element={<ProjectPage key={projects.trakTwin.slug} project={projects.trakTwin} />} />
           <Route path="/about" element={<About />} />
           <Route path="/contact" element={<Contact />} />
-          <Route path="*" element={<Navigate to="/" replace />} />
-        </Routes>
+          <Route path="*" element={<section className="page container page-top"><h1>Page not found.</h1><p>That page may have moved. Explore my selected projects instead.</p><Link className="button button-primary" to="/work">View selected work ↗</Link></section>} />
+        </Routes></React.Suspense>
       </Layout>
     </BrowserRouter>
   );
